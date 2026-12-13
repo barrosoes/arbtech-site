@@ -1,31 +1,11 @@
 ---
-// Telas ilustradas dos produtos, feitas em HTML: mostram o fluxo real sem expor dados de clientes.
+// Telas dos produtos. A Central usa o print real; CRM e AIOps são desenhados em HTML para não expor dados de clientes.
 interface Props { produto: 'central-de-agentes' | 'crm-com-ia' | 'aiops-e-atendimento' | string }
+import PrintDaCentral from './PrintDaCentral.astro'
 const { produto } = Astro.props
 ---
+{produto === 'central-de-agentes' ? <PrintDaCentral /> : (
 <div class="tela" aria-hidden="true">
-  {produto === 'central-de-agentes' && (
-    <div class="central">
-      <aside class="central__lado">
-        <p class="t-forte">Equipe</p>
-        <ul>
-          <li><span class="av av--1">S</span>Sofia<small>Atendimento</small></li>
-          <li><span class="av av--2">I</span>Igor<small>Prospecção</small></li>
-          <li><span class="av av--3">C</span>Camila<small>Conteúdo</small></li>
-          <li><span class="av av--4">D</span>Diego<small>Propostas</small></li>
-        </ul>
-      </aside>
-      <div class="central__corpo">
-        <div class="msg msg--cliente">Vocês fazem migração da VPS para a nuvem? Quanto custa?</div>
-        <div class="msg msg--agente">Fazemos, sim. Para dar um valor eu preciso entender o tamanho do ambiente. Posso te fazer três perguntas rápidas?</div>
-        <div class="aprovacao">
-          <p class="t-forte">Diego quer enviar uma proposta</p>
-          <p>Diagnóstico de 5 dias para a migração. Valor e prazo conforme a tabela do Cérebro.</p>
-          <div class="botoes"><span class="b b--sim">Aprovar</span><span class="b">Editar</span><span class="b">Recusar</span></div>
-        </div>
-      </div>
-    </div>
-  )}
   {produto === 'crm-com-ia' && (
     <div class="crm">
       {[
@@ -63,6 +43,7 @@ const { produto } = Astro.props
     </div>
   )}
 </div>
+)}
 
 <style>
   .tela {
@@ -78,18 +59,6 @@ const { produto } = Astro.props
   .b { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--linha-escura); font-weight: 600; font-size: .74rem; color: var(--nevoa); }
   .b--sim { background: var(--azul); border-color: var(--azul); color: var(--branco); }
 
-  .central { display: grid; grid-template-columns: 150px 1fr; gap: 14px; }
-  .central__lado ul { list-style: none; display: grid; gap: 10px; }
-  .central__lado li { display: grid; grid-template-columns: 26px 1fr; column-gap: 8px; align-items: center; }
-  .central__lado small { grid-column: 2; }
-  .av { grid-row: span 2; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .72rem; color: var(--noite); }
-  .av--1 { background: var(--ciano); } .av--2 { background: var(--azul-claro); } .av--3 { background: #B9A2FF; } .av--4 { background: #8FE3C3; }
-  .central__corpo { display: grid; gap: 10px; align-content: start; }
-  .msg { padding: 9px 12px; border-radius: 12px; max-width: 88%; }
-  .msg--cliente { background: rgba(167, 182, 209, .12); }
-  .msg--agente { background: rgba(19, 150, 251, .18); justify-self: end; }
-  .aprovacao { padding: 12px; border-radius: 12px; border: 1px solid rgba(255, 200, 87, .35); background: rgba(255, 200, 87, .07); }
-  .aprovacao .t-forte { color: var(--espera); margin-bottom: 4px; }
 
   .crm { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .crm__coluna { display: grid; gap: 8px; align-content: start; padding: 10px; border-radius: 12px; background: rgba(5, 10, 31, .45); }
@@ -110,8 +79,6 @@ const { produto } = Astro.props
   .aiops__relatorio b { color: var(--ciano); font-weight: 600; }
 
   @media (max-width: 640px) {
-    .central { grid-template-columns: 1fr; }
-    .central__lado { display: none; }
     .crm { grid-template-columns: 1fr 1fr; }
     .aiops { grid-template-columns: 1fr; }
   }

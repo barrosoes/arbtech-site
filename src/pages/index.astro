@@ -3,12 +3,14 @@ import { getCollection } from 'astro:content'
 import Base from '../layouts/Base.astro'
 import ConsoleDeOperacao from '../components/ConsoleDeOperacao.astro'
 import TelaDoProduto from '../components/TelaDoProduto.astro'
+import PrintDaCentral from '../components/PrintDaCentral.astro'
 import Etapas from '../components/Etapas.astro'
 import ChamadaFinal from '../components/ChamadaFinal.astro'
 import { SERVICOS } from '../data/servicos'
 import { PRODUTOS } from '../data/produtos'
 import { CASOS } from '../data/casos'
 
+const outrosProdutos = PRODUTOS.filter((p) => p.slug !== 'central-de-agentes')
 const posts = (await getCollection('blog')).sort((a, b) => b.data.data.getTime() - a.data.data.getTime()).slice(0, 3)
 const fmt = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })
 
@@ -42,6 +44,23 @@ const principios = [
     </div>
   </section>
 
+
+  <section class="central" aria-labelledby="t-central">
+    <div class="envoltorio">
+      <div class="central__cabeca">
+        <h2 id="t-central" class="titulo-secao">A Central de Agentes por dentro</h2>
+        <p class="apoio">Esta é a tela de abertura da Central que a própria ArbTech usa todos os dias. Os agentes produzem, atendem e prospectam; o que precisa de você chega numa fila, pronto para aprovar.</p>
+      </div>
+      <PrintDaCentral inclinado />
+      <dl class="central__notas">
+        <div><dt>Aprovações que precisam de você</dt><dd>Propostas, regras novas e mensagens a clientes esperam o seu sim. O resto anda sozinho.</dd></div>
+        <div><dt>Equipe de IA agora</dt><dd>Cada agente tem cargo, departamento e status. Você vê quem está livre e quem espera uma decisão.</dd></div>
+        <div><dt>Peça algo à sua equipe</dt><dd>Um pedido em texto vira tarefa para o agente certo, com o contexto do Cérebro da empresa.</dd></div>
+      </dl>
+      <a class="link-seta" href="/produtos/central-de-agentes/">Conhecer a Central de Agentes</a>
+    </div>
+  </section>
+
   <section class="secao servicos" aria-labelledby="t-servicos">
     <div class="envoltorio">
       <div class="cabeca-secao">
@@ -65,11 +84,11 @@ const principios = [
   <section class="secao secao--marinho produtos" aria-labelledby="t-produtos">
     <div class="envoltorio">
       <div class="cabeca-secao">
-        <h2 id="t-produtos" class="titulo-secao">Produtos que já rodam em produção</h2>
-        <p class="apoio">Não vendemos só consultoria. Construímos e operamos nossos próprios produtos, nos mesmos clusters e com o mesmo método que levamos aos clientes.</p>
+        <h2 id="t-produtos" class="titulo-secao">Mais produtos que já rodam em produção</h2>
+        <p class="apoio">Além da Central, construímos e operamos produtos para clientes, nos mesmos clusters e com o mesmo método.</p>
       </div>
       <div class="produtos__lista">
-        {PRODUTOS.map((p, i) => (
+        {outrosProdutos.map((p, i) => (
           <article class:list={['produto', { 'produto--invertido': i % 2 === 1 }]}>
             <div class="produto__texto">
               <p class="produto__status">{p.status}</p>
@@ -184,6 +203,14 @@ const principios = [
   .abertura__acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
   .abertura__nuvens { margin-top: 38px; padding-top: 20px; border-top: 1px solid var(--linha-escura); color: var(--nevoa-2); font-size: .9rem; max-width: 56ch; }
 
+
+  .central { padding-block: clamp(24px, 4vw, 48px) clamp(72px, 10vw, 128px); background: linear-gradient(180deg, var(--noite), var(--noite-2)); overflow: clip; }
+  .central__cabeca { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px 56px; align-items: end; margin-bottom: clamp(36px, 5vw, 56px); }
+  .central__notas { margin: clamp(40px, 5vw, 56px) 0 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 48px; }
+  .central__notas div { border-top: 2px solid var(--azul); padding-top: 16px; }
+  .central__notas dt { font-weight: 600; font-size: var(--t-2); margin-bottom: 6px; }
+  .central__notas dd { margin: 0; color: var(--nevoa); }
+
   .servicos__lista { list-style: none; border-top: 1px solid var(--linha-escura); }
   .servicos__lista li { border-bottom: 1px solid var(--linha-escura); }
   .servicos__lista a { display: grid; grid-template-columns: minmax(220px, 1fr) 1.6fr auto; gap: 32px; align-items: baseline; padding: 28px 0; text-decoration: none; }
@@ -232,7 +259,7 @@ const principios = [
   .conteudo__lista p:last-child { color: var(--nevoa); font-size: .96rem; }
 
   @media (max-width: 960px) {
-    .abertura__grade, .produto, .oferta__grade, .principios { grid-template-columns: 1fr; }
+    .abertura__grade, .produto, .oferta__grade, .principios, .central__cabeca, .central__notas { grid-template-columns: 1fr; }
     .produto--invertido .produto__texto { order: 0; }
     .servicos__lista a { grid-template-columns: 1fr; gap: 8px; }
     .servicos__ir { display: none; }
