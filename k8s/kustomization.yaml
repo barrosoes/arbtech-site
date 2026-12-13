@@ -8,4 +8,4 @@ resources:
   - ingress.yaml
 images:
   - name: docker.io/barrosoes/arbtech-site
-    newTag: sha-57d2956
+    newTag: sha-c98f23e
