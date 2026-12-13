@@ -1,0 +1,108 @@
+---
+// Tela real de um produto da ArbTech: vídeo curto gravado no sistema em produção, com a imagem
+// parada como capa. O vídeo só carrega perto da tela; quem pede menos movimento vê a capa e o play.
+// inclinado: entra em perspectiva 3D e se endireita conforme a rolagem (só CSS; sem suporte, fica reto).
+import { TELAS, type ChaveDaTela } from '../data/telas'
+
+interface Props { tela: ChaveDaTela; inclinado?: boolean }
+const { tela, inclinado = false } = Astro.props
+const t = TELAS[tela]
+---
+<figure class:list={['tela-real', { 'tela-real--3d': inclinado }]}>
+  <div class="tela-real__janela">
+    <div class="tela-real__barra" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <p>{t.endereco}</p>
+    </div>
+    <div class="tela-real__quadro">
+      <img
+        src={t.capa}
+        srcset={`${t.capaPequena} 784w, ${t.capa} 1568w`}
+        sizes="(max-width: 960px) 92vw, 1100px"
+        width="1568"
+        height="704"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+      <video
+        class="tela-real__video"
+        data-src={t.video}
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-label={t.descricao}
+      ></video>
+    </div>
+  </div>
+  <figcaption class="visualmente-oculto">{t.descricao}</figcaption>
+</figure>
+
+<script>
+  const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const carregar = (v: HTMLVideoElement) => {
+    if (v.src) return
+    v.src = v.dataset.src ?? ''
+    v.addEventListener('loadeddata', () => v.classList.add('pronto'), { once: true })
+    if (menosMovimento) { v.controls = true; return }
+    v.play().catch(() => { v.controls = true })
+  }
+  const videos = document.querySelectorAll<HTMLVideoElement>('.tela-real__video')
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((itens) => {
+      for (const i of itens) {
+        const v = i.target as HTMLVideoElement
+        if (!i.isIntersecting) { if (v.src && !v.paused) v.pause(); continue }
+        if (!v.src) carregar(v)
+        else if (v.paused && !menosMovimento) v.play().catch(() => {})
+      }
+    }, { rootMargin: '200px 0px' })
+    videos.forEach((v) => obs.observe(v))
+  } else {
+    videos.forEach(carregar)
+  }
+</script>
+
+<style>
+  .tela-real { position: relative; margin: 0; }
+  .tela-real::before {
+    content: ''; position: absolute; inset: 12% 6% -4%; z-index: 0; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(19, 150, 251, .45), rgba(126, 73, 252, .25) 55%, transparent);
+    filter: blur(40px);
+  }
+  .tela-real__janela {
+    position: relative; z-index: 1;
+    border-radius: 14px; overflow: hidden;
+    background: #070D24;
+    border: 1px solid rgba(92, 194, 255, .28);
+    box-shadow: 0 50px 100px -40px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .06);
+  }
+  .tela-real__barra { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid var(--linha-escura); background: rgba(19, 37, 79, .6); }
+  .tela-real__barra span { width: 10px; height: 10px; border-radius: 50%; background: rgba(167, 182, 209, .28); }
+  .tela-real__barra p { margin: 0 auto; padding: 3px 14px; border-radius: 6px; background: rgba(5, 10, 31, .6); color: var(--nevoa); font-size: .78rem; }
+  .tela-real__quadro { position: relative; aspect-ratio: 1568 / 704; }
+  .tela-real__quadro img, .tela-real__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tela-real__video { opacity: 0; transition: opacity .4s ease; }
+  .tela-real__video.pronto { opacity: 1; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .tela-real--3d { perspective: 1600px; }
+      .tela-real--3d .tela-real__janela {
+        transform-origin: 50% 100%;
+        animation-name: endireitar;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range-start: entry 0%;
+        animation-range-end: cover 42%;
+      }
+      @keyframes endireitar {
+        from { transform: rotateX(24deg) scale(.9) translateY(40px); }
+        to { transform: none; }
+      }
+    }
+  }
+</style>

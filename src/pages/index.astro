@@ -3,14 +3,15 @@ import { getCollection } from 'astro:content'
 import Base from '../layouts/Base.astro'
 import ConsoleDeOperacao from '../components/ConsoleDeOperacao.astro'
 import TelaDoProduto from '../components/TelaDoProduto.astro'
-import PrintDaCentral from '../components/PrintDaCentral.astro'
+import TelaReal from '../components/TelaReal.astro'
 import Etapas from '../components/Etapas.astro'
 import ChamadaFinal from '../components/ChamadaFinal.astro'
 import { SERVICOS } from '../data/servicos'
 import { PRODUTOS } from '../data/produtos'
 import { CASOS } from '../data/casos'
 
-const outrosProdutos = PRODUTOS.filter((p) => p.slug !== 'central-de-agentes')
+const crm = PRODUTOS.find((p) => p.slug === 'crm-com-ia')!
+const outrosProdutos = PRODUTOS.filter((p) => p.slug !== 'central-de-agentes' && p.slug !== 'crm-com-ia')
 const posts = (await getCollection('blog')).sort((a, b) => b.data.data.getTime() - a.data.data.getTime()).slice(0, 3)
 const fmt = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })
 
@@ -49,13 +50,13 @@ const principios = [
     <div class="envoltorio">
       <div class="central__cabeca">
         <h2 id="t-central" class="titulo-secao">A Central de Agentes por dentro</h2>
-        <p class="apoio">Esta é a tela de abertura da Central que a própria ArbTech usa todos os dias. Os agentes produzem, atendem e prospectam; o que precisa de você chega numa fila, pronto para aprovar.</p>
+        <p class="apoio">Gravado na Central que a própria ArbTech usa todos os dias: um pedido de verdade, da tela inicial até o trabalho pronto, esperando a sua aprovação.</p>
       </div>
-      <PrintDaCentral inclinado />
+      <TelaReal tela="central" inclinado />
       <dl class="central__notas">
-        <div><dt>Aprovações que precisam de você</dt><dd>Propostas, regras novas e mensagens a clientes esperam o seu sim. O resto anda sozinho.</dd></div>
-        <div><dt>Equipe de IA agora</dt><dd>Cada agente tem cargo, departamento e status. Você vê quem está livre e quem espera uma decisão.</dd></div>
-        <div><dt>Peça algo à sua equipe</dt><dd>Um pedido em texto vira tarefa para o agente certo, com o contexto do Cérebro da empresa.</dd></div>
+        <div><dt>Você pede</dt><dd>Do jeito que falaria com alguém da equipe. O pedido vai para o agente certo, com o contexto do Cérebro da empresa.</dd></div>
+        <div><dt>O agente faz</dt><dd>No vídeo, o Barros leu o site novo e escreveu sozinho o post de lançamento para o LinkedIn.</dd></div>
+        <div><dt>Nada sai sem o seu OK</dt><dd>O texto chega como post para aprovação. Publicar, gastar ou falar com cliente continua sendo decisão sua.</dd></div>
       </dl>
       <a class="link-seta" href="/produtos/central-de-agentes/">Conhecer a Central de Agentes</a>
     </div>
@@ -87,6 +88,22 @@ const principios = [
         <h2 id="t-produtos" class="titulo-secao">Mais produtos que já rodam em produção</h2>
         <p class="apoio">Além da Central, construímos e operamos produtos para clientes, nos mesmos clusters e com o mesmo método.</p>
       </div>
+      <article class="erp" aria-labelledby="t-erp">
+        <div class="erp__cabeca">
+          <div>
+            <p class="produto__status">{crm.status}</p>
+            <h3 id="t-erp">{crm.nome}</h3>
+            <p class="produto__chamada">{crm.chamada}</p>
+          </div>
+          <p class="produto__resumo">{crm.resumo}</p>
+        </div>
+        <TelaReal tela="crm" inclinado />
+        <div class="erp__modulos">
+          <h4>Tudo num sistema só</h4>
+          <ul>{crm.modulos.map((m) => <li>{m.titulo}</li>)}</ul>
+        </div>
+        <a class="link-seta" href={`/produtos/${crm.slug}/`}>Ver o {crm.nome}</a>
+      </article>
       <div class="produtos__lista">
         {outrosProdutos.map((p, i) => (
           <article class:list={['produto', { 'produto--invertido': i % 2 === 1 }]}>
@@ -220,6 +237,16 @@ const principios = [
   .servicos__lista a:hover h3 { color: var(--ciano); }
   .servicos__lista a:hover .servicos__ir { color: var(--ciano); }
 
+
+  .produtos { overflow: clip; }
+  .erp { margin-bottom: clamp(72px, 10vw, 120px); }
+  .erp h3 { font-size: var(--t-5); }
+  .erp__cabeca { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px 56px; align-items: end; margin-bottom: clamp(36px, 5vw, 56px); }
+  .erp__cabeca .produto__resumo { margin: 0; }
+  .erp__modulos { margin: clamp(40px, 5vw, 56px) 0 28px; display: grid; grid-template-columns: 1fr 2.6fr; gap: 20px 48px; align-items: start; }
+  .erp__modulos h4 { margin: 0; font-size: var(--t-2); font-weight: 600; letter-spacing: -0.01em; }
+  .erp__modulos ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
+  .erp__modulos li { padding: 12px 0; border-top: 1px solid var(--linha-escura); color: #C7D3E8; }
   .produtos__lista { display: grid; gap: clamp(64px, 9vw, 112px); }
   .produto { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
   .produto--invertido .produto__texto { order: 2; }
@@ -259,7 +286,8 @@ const principios = [
   .conteudo__lista p:last-child { color: var(--nevoa); font-size: .96rem; }
 
   @media (max-width: 960px) {
-    .abertura__grade, .produto, .oferta__grade, .principios, .central__cabeca, .central__notas { grid-template-columns: 1fr; }
+    .abertura__grade, .produto, .oferta__grade, .principios, .central__cabeca, .central__notas, .erp__cabeca, .erp__modulos { grid-template-columns: 1fr; }
+    .erp__modulos ul { grid-template-columns: 1fr 1fr; }
     .produto--invertido .produto__texto { order: 0; }
     .servicos__lista a { grid-template-columns: 1fr; gap: 8px; }
     .servicos__ir { display: none; }

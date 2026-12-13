@@ -1,29 +1,11 @@
 ---
-// Telas dos produtos. A Central usa o print real; CRM e AIOps são desenhados em HTML para não expor dados de clientes.
+// Telas dos produtos. Central e CRM usam gravações reais (TelaReal); o AIOps é desenhado em HTML para não expor dados do cliente.
 interface Props { produto: 'central-de-agentes' | 'crm-com-ia' | 'aiops-e-atendimento' | string }
-import PrintDaCentral from './PrintDaCentral.astro'
+import TelaReal from './TelaReal.astro'
 const { produto } = Astro.props
 ---
-{produto === 'central-de-agentes' ? <PrintDaCentral /> : (
+{produto === 'central-de-agentes' ? <TelaReal tela="central" /> : produto === 'crm-com-ia' ? <TelaReal tela="crm" /> : (
 <div class="tela" aria-hidden="true">
-  {produto === 'crm-com-ia' && (
-    <div class="crm">
-      {[
-        { etapa: 'Novos', itens: [['Apartamento 2 quartos', 'pelo WhatsApp'], ['Casa com quintal', 'pela vitrine']] },
-        { etapa: 'Qualificados', itens: [['Sala comercial', 'visita sábado, 10h']] },
-        { etapa: 'Proposta', itens: [['Cobertura', 'contrato em revisão']] },
-        { etapa: 'Fechados', itens: [['Aluguel 3 quartos', 'vistoria feita']] },
-      ].map((coluna) => (
-        <div class="crm__coluna">
-          <p class="t-forte">{coluna.etapa}</p>
-          {coluna.itens.map(([titulo, apoio]) => (
-            <div class="crm__card"><p>{titulo}</p><small>{apoio}</small></div>
-          ))}
-        </div>
-      ))}
-      <div class="crm__ia"><span class="ia">IA</span>Atendente qualificou 2 leads e marcou 1 visita hoje</div>
-    </div>
-  )}
   {produto === 'aiops-e-atendimento' && (
     <div class="aiops">
       <div class="aiops__fila">
@@ -60,12 +42,6 @@ const { produto } = Astro.props
   .b--sim { background: var(--azul); border-color: var(--azul); color: var(--branco); }
 
 
-  .crm { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  .crm__coluna { display: grid; gap: 8px; align-content: start; padding: 10px; border-radius: 12px; background: rgba(5, 10, 31, .45); }
-  .crm__card { padding: 9px 10px; border-radius: 10px; background: rgba(19, 37, 79, .9); border: 1px solid var(--linha-escura); }
-  .crm__card p { color: var(--branco); font-weight: 500; }
-  .crm__ia { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; background: rgba(23, 230, 251, .08); border: 1px solid rgba(23, 230, 251, .25); }
-  .ia { font-weight: 700; font-size: .7rem; padding: 3px 7px; border-radius: 6px; background: var(--ciano); color: var(--noite); }
 
   .aiops { display: grid; grid-template-columns: 1fr 1.1fr; gap: 14px; }
   .aiops__fila ul { list-style: none; display: grid; gap: 8px; }
@@ -79,7 +55,6 @@ const { produto } = Astro.props
   .aiops__relatorio b { color: var(--ciano); font-weight: 600; }
 
   @media (max-width: 640px) {
-    .crm { grid-template-columns: 1fr 1fr; }
     .aiops { grid-template-columns: 1fr; }
   }
 </style>
