@@ -7,10 +7,13 @@ export const SITE = {
   // WhatsApp: só dígitos, com DDI e DDD. Instagram vazio até a conta da ArbTech existir (vazio não aparece).
   whatsapp: '5527997174483',
   email: 'barrosoes@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/anderson-rodrigues-barroso/',
+  // Página da empresa no LinkedIn (canal principal) e o perfil do fundador.
+  linkedin: 'https://www.linkedin.com/company/arbtech-br/',
+  linkedinFundador: 'https://www.linkedin.com/in/anderson-rodrigues-barroso/',
   instagram: '',
   github: 'https://github.com/barrosoes',
-  cidade: 'Espírito Santo, Brasil',
+  cidade: 'Vitória, Espírito Santo, Brasil',
+  fundacao: '2022',
 } as const
 
 export const MENSAGEM_PADRAO_WHATSAPP = 'Olá! Vim pelo site da ArbTech e quero conversar sobre um projeto.'

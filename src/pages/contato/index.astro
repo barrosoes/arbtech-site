@@ -69,7 +69,8 @@ const whatsapp = linkDoWhatsapp()
         <ul>
           {whatsapp && <li><a href={whatsapp}>WhatsApp</a><span>Resposta no mesmo dia útil</span></li>}
           {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a><span>Para propostas e documentos</span></li>}
-          {SITE.linkedin && <li><a href={SITE.linkedin}>LinkedIn</a><span>Novidades e artigos</span></li>}
+          {SITE.linkedin && <li><a href={SITE.linkedin} rel="noopener">LinkedIn da ArbTech</a><span>Casos, bastidores e artigos. Siga a página</span></li>}
+          {SITE.linkedinFundador && <li><a href={SITE.linkedinFundador} rel="noopener">Anderson Barroso no LinkedIn</a><span>Fale direto com o fundador</span></li>}
           <li><a href="/diagnostico/">Diagnóstico de 5 dias</a><span>Para começar com um plano</span></li>
         </ul>
         <h2>O que acontece depois</h2>
