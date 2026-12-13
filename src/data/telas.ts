@@ -17,6 +17,14 @@ export const TELAS = {
     descricao:
       'Gravação do CRM imobiliário, com dados de teste: visão geral com leads, oportunidades, aluguéis e contratos; carteira de imóveis com fotos e vitrine; contratos de locação e administração; vistorias montadas pela IA a partir do vídeo; financeiro com recebimentos, repasses e comissões; jurídico com minutas e pareceres; e marketing com posts, carrosséis e reels para Instagram e Facebook.',
   },
+  aiops: {
+    endereco: 'central de chamados · em produção',
+    capa: '/telas/aiops-visao-geral.webp',
+    capaPequena: '/telas/aiops-visao-geral-784.webp',
+    video: '/telas/aiops-operacao.mp4',
+    descricao:
+      'Gravação da central de chamados em produção num cliente: fila de chamados com mudanças e requisições; wallboard da operação com o time de oito agentes coordenado pelo tech lead de IA, a máquina de estados, o log ao vivo do Argo CD e a aprovação humana no celular; console com cada agente, seu modelo e o chamado em que está; e o chat em que o operador pede ao arquiteto de nuvem a causa provável de um incidente e um plano de correção para aprovar.',
+  },
 } as const
 
 export type ChaveDaTela = keyof typeof TELAS

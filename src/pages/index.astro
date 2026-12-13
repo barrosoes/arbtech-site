@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content'
 import Base from '../layouts/Base.astro'
 import ConsoleDeOperacao from '../components/ConsoleDeOperacao.astro'
-import TelaDoProduto from '../components/TelaDoProduto.astro'
 import TelaReal from '../components/TelaReal.astro'
 import Etapas from '../components/Etapas.astro'
 import ChamadaFinal from '../components/ChamadaFinal.astro'
@@ -10,8 +9,10 @@ import { SERVICOS } from '../data/servicos'
 import { PRODUTOS } from '../data/produtos'
 import { CASOS } from '../data/casos'
 
-const crm = PRODUTOS.find((p) => p.slug === 'crm-com-ia')!
-const outrosProdutos = PRODUTOS.filter((p) => p.slug !== 'central-de-agentes' && p.slug !== 'crm-com-ia')
+const destaques = [
+  { p: PRODUTOS.find((p) => p.slug === 'crm-com-ia')!, tela: 'crm', modulos: 'Tudo num sistema só' },
+  { p: PRODUTOS.find((p) => p.slug === 'aiops-e-atendimento')!, tela: 'aiops', modulos: 'Do alerta à correção aprovada' },
+] as const
 const posts = (await getCollection('blog')).sort((a, b) => b.data.data.getTime() - a.data.data.getTime()).slice(0, 3)
 const fmt = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })
 
@@ -88,36 +89,24 @@ const principios = [
         <h2 id="t-produtos" class="titulo-secao">Mais produtos que já rodam em produção</h2>
         <p class="apoio">Além da Central, construímos e operamos produtos para clientes, nos mesmos clusters e com o mesmo método.</p>
       </div>
-      <article class="erp" aria-labelledby="t-erp">
-        <div class="erp__cabeca">
-          <div>
-            <p class="produto__status">{crm.status}</p>
-            <h3 id="t-erp">{crm.nome}</h3>
-            <p class="produto__chamada">{crm.chamada}</p>
-          </div>
-          <p class="produto__resumo">{crm.resumo}</p>
-        </div>
-        <TelaReal tela="crm" inclinado />
-        <div class="erp__modulos">
-          <h4>Tudo num sistema só</h4>
-          <ul>{crm.modulos.map((m) => <li>{m.titulo}</li>)}</ul>
-        </div>
-        <a class="link-seta" href={`/produtos/${crm.slug}/`}>Ver o {crm.nome}</a>
-      </article>
-      <div class="produtos__lista">
-        {outrosProdutos.map((p, i) => (
-          <article class:list={['produto', { 'produto--invertido': i % 2 === 1 }]}>
-            <div class="produto__texto">
+      {destaques.map(({ p, tela, modulos }) => (
+        <article class="erp" aria-labelledby={`t-${tela}`}>
+          <div class="erp__cabeca">
+            <div>
               <p class="produto__status">{p.status}</p>
-              <h3>{p.nome}</h3>
+              <h3 id={`t-${tela}`}>{p.nome}</h3>
               <p class="produto__chamada">{p.chamada}</p>
-              <p class="produto__resumo">{p.resumo}</p>
-              <a class="link-seta" href={`/produtos/${p.slug}/`}>Ver o {p.nome}</a>
             </div>
-            <TelaDoProduto produto={p.slug} />
-          </article>
-        ))}
-      </div>
+            <p class="produto__resumo">{p.resumo}</p>
+          </div>
+          <TelaReal tela={tela} inclinado />
+          <div class="erp__modulos">
+            <h4>{modulos}</h4>
+            <ul>{p.modulos.map((m) => <li>{m.titulo}</li>)}</ul>
+          </div>
+          <a class="link-seta" href={`/produtos/${p.slug}/`}>Ver o {p.nome}</a>
+        </article>
+      ))}
     </div>
   </section>
 
@@ -239,7 +228,7 @@ const principios = [
 
 
   .produtos { overflow: clip; }
-  .erp { margin-bottom: clamp(72px, 10vw, 120px); }
+  .erp + .erp { margin-top: clamp(96px, 12vw, 152px); }
   .erp h3 { font-size: var(--t-5); }
   .erp__cabeca { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px 56px; align-items: end; margin-bottom: clamp(36px, 5vw, 56px); }
   .erp__cabeca .produto__resumo { margin: 0; }
@@ -247,12 +236,8 @@ const principios = [
   .erp__modulos h4 { margin: 0; font-size: var(--t-2); font-weight: 600; letter-spacing: -0.01em; }
   .erp__modulos ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
   .erp__modulos li { padding: 12px 0; border-top: 1px solid var(--linha-escura); color: #C7D3E8; }
-  .produtos__lista { display: grid; gap: clamp(64px, 9vw, 112px); }
-  .produto { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .produto--invertido .produto__texto { order: 2; }
   .produto__status { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 600; color: var(--ok); margin-bottom: 14px; }
   .produto__status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
-  .produto h3 { font-size: var(--t-5); }
   .produto__chamada { margin-top: 14px; font-size: var(--t-2); line-height: 1.4; color: var(--branco); max-width: 30ch; }
   .produto__resumo { margin-top: 14px; color: var(--nevoa); max-width: 48ch; margin-bottom: 22px; }
 
@@ -286,9 +271,8 @@ const principios = [
   .conteudo__lista p:last-child { color: var(--nevoa); font-size: .96rem; }
 
   @media (max-width: 960px) {
-    .abertura__grade, .produto, .oferta__grade, .principios, .central__cabeca, .central__notas, .erp__cabeca, .erp__modulos { grid-template-columns: 1fr; }
+    .abertura__grade, .oferta__grade, .principios, .central__cabeca, .central__notas, .erp__cabeca, .erp__modulos { grid-template-columns: 1fr; }
     .erp__modulos ul { grid-template-columns: 1fr 1fr; }
-    .produto--invertido .produto__texto { order: 0; }
     .servicos__lista a { grid-template-columns: 1fr; gap: 8px; }
     .servicos__ir { display: none; }
     .casos__lista, .conteudo__lista { grid-template-columns: 1fr; }

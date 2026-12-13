@@ -114,10 +114,10 @@ export const PRODUTOS: Produto[] = [
     modulos: [
       { titulo: 'Abertura pelo chat', texto: 'O chamado nasce de uma mensagem no canal do time ou pela API. O bot classifica categoria e prioridade e abre a conversa do chamado.' },
       { titulo: 'Máquina de estados', texto: 'Aberto, em atendimento, aguardando, resolvido: cada transição registrada, com responsável e prazo.' },
-      { titulo: 'Painel e wallboard', texto: 'Fila por prioridade para quem atende e um wallboard para a TV da operação, com login corporativo.' },
+      { titulo: 'Painel e wallboard', texto: 'Fila por prioridade para quem atende e um wallboard ao vivo para a TV da operação: agentes, estados, log do deploy e aprovações pendentes.' },
       { titulo: 'Agente de infraestrutura', texto: 'Coleta eventos de alerta do Kubernetes, investiga com ferramentas somente leitura e grava um relatório de causa raiz por problema.' },
       { titulo: 'Correção com aprovação', texto: 'Gerar plano e aprovar e executar: o agente só aplica a correção depois do seu clique, e só onde é permitido.' },
-      { titulo: 'Console de agentes', texto: 'Converse com o agente de nuvem sobre o ambiente, com teto de gasto mensal e auditoria de quem perguntou o quê.' },
+      { titulo: 'Time de agentes', texto: 'Oito agentes especialistas (arquitetura, nuvem, segurança, DevOps, observabilidade, FinOps, backend) coordenados por um tech lead de IA. Você conversa com cada um no console, com teto de gasto e auditoria de quem perguntou o quê.' },
     ],
     fluxo: [
       { titulo: 'Alerta ou mensagem', texto: 'Um evento de alerta no cluster ou uma mensagem no canal de atendimento.' },

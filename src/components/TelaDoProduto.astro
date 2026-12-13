@@ -1,60 +1,14 @@
 ---
-// Telas dos produtos. Central e CRM usam gravações reais (TelaReal); o AIOps é desenhado em HTML para não expor dados do cliente.
+// Telas dos produtos: gravações reais (TelaReal). O AIOps vem da operação de um cliente, com a marca dele desfocada.
 interface Props { produto: 'central-de-agentes' | 'crm-com-ia' | 'aiops-e-atendimento' | string }
 import TelaReal from './TelaReal.astro'
+import type { ChaveDaTela } from '../data/telas'
 const { produto } = Astro.props
+const MAPA: Record<string, ChaveDaTela> = {
+  'central-de-agentes': 'central',
+  'crm-com-ia': 'crm',
+  'aiops-e-atendimento': 'aiops',
+}
+const tela = MAPA[produto]
 ---
-{produto === 'central-de-agentes' ? <TelaReal tela="central" /> : produto === 'crm-com-ia' ? <TelaReal tela="crm" /> : (
-<div class="tela" aria-hidden="true">
-  {produto === 'aiops-e-atendimento' && (
-    <div class="aiops">
-      <div class="aiops__fila">
-        <p class="t-forte">Fila de chamados</p>
-        <ul>
-          <li><span class="pri pri--alta">Alta</span>Pagamentos fora do ar<small>em atendimento</small></li>
-          <li><span class="pri pri--media">Média</span>Lentidão no painel<small>aberto</small></li>
-          <li><span class="pri pri--baixa">Baixa</span>Acesso para novo usuário<small>aguardando</small></li>
-        </ul>
-      </div>
-      <div class="aiops__relatorio">
-        <p class="t-forte">Relatório do agente</p>
-        <p><b>Causa provável:</b> o deployment de pagamentos foi escalado para zero réplicas pelo último sync.</p>
-        <p><b>Plano:</b> restaurar 2 réplicas e conferir o readiness.</p>
-        <div class="botoes"><span class="b">Gerar plano</span><span class="b b--sim">Aprovar e executar</span></div>
-      </div>
-    </div>
-  )}
-</div>
-)}
-
-<style>
-  .tela {
-    border-radius: 16px; padding: 16px;
-    background: linear-gradient(160deg, #0F2150, #08102A);
-    border: 1px solid rgba(92, 194, 255, .2);
-    box-shadow: 0 30px 60px -36px rgba(19, 150, 251, .6);
-    color: #DCE6F6; font-size: .82rem; line-height: 1.45;
-  }
-  .t-forte { font-weight: 600; color: var(--branco); margin-bottom: 8px; }
-  small { display: block; color: var(--nevoa-2); font-size: .74rem; }
-  .botoes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .b { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--linha-escura); font-weight: 600; font-size: .74rem; color: var(--nevoa); }
-  .b--sim { background: var(--azul); border-color: var(--azul); color: var(--branco); }
-
-
-
-  .aiops { display: grid; grid-template-columns: 1fr 1.1fr; gap: 14px; }
-  .aiops__fila ul { list-style: none; display: grid; gap: 8px; }
-  .aiops__fila li { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; padding: 9px 10px; border-radius: 10px; background: rgba(5, 10, 31, .45); }
-  .aiops__fila small { grid-column: 2; }
-  .pri { grid-row: span 2; align-self: start; font-size: .68rem; font-weight: 700; padding: 3px 7px; border-radius: 6px; }
-  .pri--alta { background: rgba(255, 107, 107, .2); color: #FF9B9B; }
-  .pri--media { background: rgba(255, 200, 87, .18); color: var(--espera); }
-  .pri--baixa { background: rgba(92, 194, 255, .18); color: var(--azul-claro); }
-  .aiops__relatorio { padding: 12px; border-radius: 12px; background: rgba(5, 10, 31, .55); border: 1px solid var(--linha-escura); display: grid; gap: 8px; align-content: start; }
-  .aiops__relatorio b { color: var(--ciano); font-weight: 600; }
-
-  @media (max-width: 640px) {
-    .aiops { grid-template-columns: 1fr; }
-  }
-</style>
+{tela && <TelaReal tela={tela} />}
