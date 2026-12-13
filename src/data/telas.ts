@@ -3,9 +3,9 @@
 export const TELAS = {
   central: {
     endereco: 'agentes.arbtech.com.br',
-    capa: '/telas/central-visao-geral.webp',
-    capaPequena: '/telas/central-visao-geral-784.webp',
-    video: '/telas/central-fluxo.mp4',
+    capa: '/telas/central-visao-geral-v2.webp',
+    capaPequena: '/telas/central-visao-geral-v2-784.webp',
+    video: '/telas/central-fluxo-v2.mp4',
     descricao:
       'Gravação da Central de Agentes da ArbTech: na Visão geral, o dono pede ao agente Barros o post de lançamento do site para o LinkedIn. Barros trabalha, entrega o texto como "Post para aprovação" e avisa que nada foi publicado: a publicação espera o OK do dono.',
   },
