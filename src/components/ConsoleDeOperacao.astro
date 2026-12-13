@@ -1,0 +1,91 @@
+---
+// Ilustração do que a ArbTech entrega: um alerta real de Kubernetes, a investigação do agente
+// e a correção parada esperando aprovação humana. Uma única animação, na carga da página.
+---
+<figure class="console" aria-labelledby="console-legenda">
+  <div class="console__barra" aria-hidden="true">
+    <span></span><span></span><span></span>
+    <p>Agente de operação no cluster de produção</p>
+  </div>
+  <ol class="console__linhas">
+    <li class="l l--evento" style="--i:0">
+      <time>14:02:11</time>
+      <code><b class="aviso">Warning</b> BackOff pod/checkout-7f9c4 <span>ns loja</span></code>
+    </li>
+    <li class="l l--evento" style="--i:1">
+      <time>14:02:14</time>
+      <code><b class="aviso">Warning</b> Unhealthy readiness 503 <span>ns loja</span></code>
+    </li>
+    <li class="l l--agente" style="--i:2">
+      <p class="quem">Agente</p>
+      <p>Li os eventos, os logs da versão nova e o Secret do deployment. A versão <code>v2.14</code> espera a variável <code>PAYMENT_URL</code>, que não existe em <code>checkout-env</code>.</p>
+    </li>
+    <li class="l l--plano" style="--i:3">
+      <p class="quem">Plano proposto</p>
+      <ul>
+        <li>Adicionar <code>PAYMENT_URL</code> ao Secret a partir do cofre</li>
+        <li>Reiniciar <code>deploy/checkout</code> e acompanhar o rollout</li>
+        <li>Se falhar, voltar para <code>v2.13</code></li>
+      </ul>
+    </li>
+    <li class="l l--espera" style="--i:4">
+      <span class="ponto" aria-hidden="true"></span>
+      <p>Aguardando sua aprovação</p>
+      <span class="acoes" aria-hidden="true"><span class="falso falso--sim">Aprovar e executar</span><span class="falso">Ver detalhes</span></span>
+    </li>
+  </ol>
+  <figcaption id="console-legenda" class="visualmente-oculto">
+    Exemplo de um agente de operação da ArbTech: ele recebe dois alertas do Kubernetes, encontra a causa provável,
+    propõe um plano de correção com volta de versão e espera a aprovação de uma pessoa antes de executar.
+  </figcaption>
+</figure>
+
+<style>
+  .console {
+    margin: 0;
+    position: relative;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(19, 37, 79, .92), rgba(8, 16, 42, .96));
+    border: 1px solid rgba(92, 194, 255, .22);
+    box-shadow: 0 40px 80px -40px rgba(19, 150, 251, .55), inset 0 1px 0 rgba(255, 255, 255, .06);
+    overflow: hidden;
+    font-size: .92rem;
+  }
+  .console::before {
+    content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+    background: var(--gradiente); opacity: .14; mask: linear-gradient(#000, transparent 40%);
+  }
+  .console__barra { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--linha-escura); }
+  .console__barra span { width: 10px; height: 10px; border-radius: 50%; background: rgba(167, 182, 209, .3); }
+  .console__barra p { margin-left: 10px; color: var(--nevoa-2); font-size: .8rem; }
+
+  .console__linhas { list-style: none; padding: 18px; display: grid; gap: 12px; }
+  .l { border-radius: 12px; }
+  .l--evento { display: flex; gap: 12px; align-items: baseline; font-family: var(--mono); font-size: .8rem; color: #C9D6EC; padding: 2px 4px; }
+  .l--evento time { color: var(--nevoa-2); flex: none; }
+  .l.l--evento code { font-family: inherit; font-size: inherit; color: inherit; }
+  .l--evento span { color: var(--nevoa-2); }
+  .aviso { color: var(--espera); font-weight: 500; }
+
+  .l--agente, .l--plano { padding: 14px 16px; background: rgba(5, 10, 31, .55); border: 1px solid var(--linha-escura); }
+  .quem { font-size: .78rem; font-weight: 600; color: var(--azul-claro); margin-bottom: 6px; }
+  .l--agente p:not(.quem) { color: #DCE6F6; line-height: 1.55; }
+  .l--plano ul { list-style: none; display: grid; gap: 6px; color: #DCE6F6; }
+  .l--plano li::before { content: '›'; color: var(--ciano); margin-right: 8px; }
+  .l code { font-family: var(--mono); font-size: .84em; color: var(--ciano); }
+
+  .l--espera { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 14px; background: rgba(255, 200, 87, .08); border: 1px solid rgba(255, 200, 87, .3); }
+  .l--espera p { font-weight: 600; color: var(--espera); }
+  .ponto { width: 9px; height: 9px; border-radius: 50%; background: var(--espera); box-shadow: 0 0 0 4px rgba(255, 200, 87, .18); }
+  .acoes { margin-left: auto; display: flex; gap: 8px; }
+  .falso { font-size: .8rem; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--linha-escura); color: var(--nevoa); }
+  .falso--sim { background: var(--azul); border-color: var(--azul); color: var(--branco); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .l { animation: surgir .5s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(.35s + var(--i) * .55s); }
+    .ponto { animation: pulsar 1.6s ease-in-out 3s infinite; }
+    @keyframes surgir { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @keyframes pulsar { 50% { box-shadow: 0 0 0 7px rgba(255, 200, 87, .05); } }
+  }
+  @media (max-width: 520px) { .acoes { margin-left: 0; } .l--evento { flex-direction: column; gap: 2px; } }
+</style>

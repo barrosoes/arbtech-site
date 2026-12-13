@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro'
+import TopoDePagina from '../../components/TopoDePagina.astro'
+import TelaDoProduto from '../../components/TelaDoProduto.astro'
+import ChamadaFinal from '../../components/ChamadaFinal.astro'
+import { PRODUTOS } from '../../data/produtos'
+---
+<Base titulo="Produtos: Central de Agentes, CRM com IA e AIOps" descricao="Produtos da ArbTech em produção: Central de Agentes de IA, CRM com IA para imobiliárias e corretoras, e AIOps com central de chamados.">
+  <TopoDePagina
+    caminho={[{ href: '/produtos/', rotulo: 'Produtos' }]}
+    titulo="Produtos"
+    chamada="O que construímos para nós e para clientes, e que hoje roda em produção."
+    texto="Cada produto nasceu de um problema real de operação. Você pode usar como está ou pedir que a gente adapte ao seu processo."
+  />
+  <section class="secao">
+    <div class="envoltorio lista">
+      {PRODUTOS.map((p, i) => (
+        <article class:list={['produto', { 'produto--invertido': i % 2 === 1 }]}>
+          <div>
+            <h2>{p.nome}</h2>
+            <p class="chamada">{p.chamada}</p>
+            <p class="resumo">{p.resumo}</p>
+            <ul class="modulos">{p.modulos.slice(0, 4).map((m) => <li>{m.titulo}</li>)}</ul>
+            <a class="botao botao--fantasma" href={`/produtos/${p.slug}/`}>Conhecer o {p.nome}</a>
+          </div>
+          <TelaDoProduto produto={p.slug} />
+        </article>
+      ))}
+    </div>
+  </section>
+  <ChamadaFinal titulo="Quer ver algum deles funcionando?" texto="Mostramos o produto em uso e conversamos sobre como ele encaixa na sua operação." />
+</Base>
+
+<style>
+  .lista { display: grid; gap: clamp(72px, 10vw, 120px); }
+  .produto { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .produto--invertido > div:first-child { order: 2; }
+  h2 { font-size: var(--t-5); }
+  .chamada { margin-top: 14px; font-size: var(--t-2); line-height: 1.4; max-width: 30ch; }
+  .resumo { margin-top: 14px; color: var(--nevoa); max-width: 50ch; }
+  .modulos { list-style: none; margin: 22px 0 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; color: #C7D3E8; font-size: .95rem; }
+  .modulos li::before { content: ''; display: inline-block; width: 10px; height: 2px; background: var(--ciano); margin-right: 10px; vertical-align: middle; }
+  @media (max-width: 960px) { .produto { grid-template-columns: 1fr; } .produto--invertido > div:first-child { order: 0; } }
+</style>

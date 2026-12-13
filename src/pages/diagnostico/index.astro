@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro'
+import TopoDePagina from '../../components/TopoDePagina.astro'
+import Etapas from '../../components/Etapas.astro'
+import Perguntas from '../../components/Perguntas.astro'
+import ChamadaFinal from '../../components/ChamadaFinal.astro'
+
+const dias = [
+  { titulo: 'Conversa de abertura', texto: 'Entendemos o negócio, o que incomoda e o que não pode parar. Combinamos os acessos somente leitura.' },
+  { titulo: 'Leitura do ambiente', texto: 'Contas de nuvem, cluster, pipelines, repositórios, custos e monitoramento. Nada é alterado.' },
+  { titulo: 'Análise e priorização', texto: 'Cada achado ganha risco, impacto, esforço e uma recomendação concreta.' },
+  { titulo: 'Entrega e plano', texto: 'Apresentação do relatório, do plano de 90 dias e das respostas às suas perguntas.' },
+]
+
+const escopo = [
+  { titulo: 'Arquitetura', texto: 'Pontos únicos de falha, dependências escondidas, ambientes divergentes.' },
+  { titulo: 'Custos', texto: 'Recursos ociosos, superdimensionados ou esquecidos, e o que dá para reservar.' },
+  { titulo: 'Segurança e acessos', texto: 'Segredos expostos, permissões amplas demais, bancos e painéis abertos para a internet.' },
+  { titulo: 'Entrega', texto: 'Como uma mudança chega à produção, quanto tempo leva e como se volta atrás.' },
+  { titulo: 'Kubernetes', texto: 'Limites de recursos, probes, réplicas, versões e configuração de rede.' },
+  { titulo: 'Observabilidade', texto: 'O que é monitorado, quais alertas existem e quem é avisado.' },
+  { titulo: 'Backup e recuperação', texto: 'O que tem backup, onde fica e se a restauração já foi testada.' },
+  { titulo: 'Onde a IA ajuda', texto: 'Tarefas de operação e de atendimento que um agente pode assumir com segurança.' },
+]
+
+const faq = [
+  { pergunta: 'Vocês vão mexer em alguma coisa?', resposta: 'Não. O diagnóstico usa só acesso de leitura. Se encontrarmos algo urgente, avisamos na hora e você decide o que fazer.' },
+  { pergunta: 'Quanto custa?', resposta: 'Depende do tamanho do ambiente: quantas contas, clusters e aplicações. Passamos o valor fechado depois da conversa de abertura, e ele é abatido se você contratar a execução.' },
+  { pergunta: 'E se eu não contratar nada depois?', resposta: 'O relatório e o plano são seus. Muitos times executam por conta própria a partir deles.' },
+  { pergunta: 'Precisa de alguém do nosso time disponível?', resposta: 'Uma hora na abertura e uma hora na entrega. No meio, só para tirar dúvidas pontuais.' },
+]
+---
+<Base titulo="Diagnóstico de Cloud, DevOps e IA em 5 dias" descricao="Cinco dias úteis com acesso somente leitura para avaliar arquitetura, custos, segurança, entrega, Kubernetes e observabilidade. Relatório priorizado e plano de 90 dias.">
+  <TopoDePagina
+    caminho={[{ href: '/diagnostico/', rotulo: 'Diagnóstico' }]}
+    titulo="Diagnóstico em cinco dias"
+    chamada="Antes de mudar qualquer coisa, entender o que existe."
+    texto="Lemos o seu ambiente com acesso somente leitura e entregamos um relatório com os riscos em ordem de prioridade e um plano de 90 dias. Se você contratar a execução, o valor é abatido."
+  >
+    <dl class="fatos">
+      <div><dt>Duração</dt><dd>5 dias úteis</dd></div>
+      <div><dt>Acesso</dt><dd>Somente leitura</dd></div>
+      <div><dt>Entrega</dt><dd>Relatório e plano de 90 dias</dd></div>
+      <div><dt>Investimento</dt><dd>Abatido na execução</dd></div>
+    </dl>
+    <a class="botao botao--primario" href="/contato/">Pedir o diagnóstico</a>
+  </TopoDePagina>
+
+  <section class="secao secao--clara">
+    <div class="envoltorio">
+      <div class="cabeca-secao"><h2 class="titulo-secao">O que olhamos</h2></div>
+      <dl class="escopo">
+        {escopo.map((e) => <div><dt>{e.titulo}</dt><dd>{e.texto}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="envoltorio">
+      <div class="cabeca-secao"><h2 class="titulo-secao">Como são os cinco dias</h2></div>
+      <Etapas itens={dias} />
+    </div>
+  </section>
+
+  <section class="secao secao--marinho">
+    <div class="envoltorio relatorio">
+      <div>
+        <h2 class="titulo-secao">O que você recebe</h2>
+        <p class="apoio">Um documento que serve para decidir, não para impressionar.</p>
+      </div>
+      <ol class="relatorio__partes">
+        <li><b>Resumo executivo</b>Em uma página: onde está o maior risco e o que fazer primeiro.</li>
+        <li><b>Achados priorizados</b>Cada item com evidência, risco, impacto, esforço e recomendação.</li>
+        <li><b>Plano de 90 dias</b>O que fazer em cada mês, em que ordem e com que dependências.</li>
+        <li><b>Estimativa de custo</b>Economia possível na nuvem e custo das mudanças propostas.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao secao--clara">
+    <div class="envoltorio"><Perguntas itens={faq} /></div>
+  </section>
+
+  <ChamadaFinal titulo="Pronto para olhar o seu ambiente?" mensagem="Olá! Quero pedir o diagnóstico de cinco dias da ArbTech." />
+</Base>
+
+<style>
+  .fatos { margin: 36px 0 32px; display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 18px 48px; }
+  .fatos dt { font-size: .88rem; color: var(--nevoa-2); }
+  .fatos dd { margin: 4px 0 0; font-size: var(--t-2); font-weight: 600; }
+
+  .escopo { margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 36px; }
+  .escopo div { border-top: 2px solid var(--azul); padding-top: 16px; }
+  .escopo dt { font-weight: 600; font-size: var(--t-2); margin-bottom: 6px; }
+  .escopo dd { margin: 0; color: var(--tinta-2); font-size: .97rem; }
+
+  .relatorio { display: grid; grid-template-columns: 1fr 1.5fr; gap: 48px; }
+  .relatorio__partes { list-style: none; display: grid; counter-reset: p; }
+  .relatorio__partes li { padding: 20px 0 20px 48px; border-top: 1px solid var(--linha-escura); position: relative; color: var(--nevoa); counter-increment: p; }
+  .relatorio__partes li::before { content: counter(p); position: absolute; left: 0; top: 18px; font-size: var(--t-3); font-weight: 300; color: var(--azul-claro); }
+  .relatorio__partes b { display: block; color: var(--branco); font-size: var(--t-2); font-weight: 600; margin-bottom: 4px; }
+
+  @media (max-width: 960px) {
+    .fatos { grid-template-columns: 1fr 1fr; }
+    .escopo { grid-template-columns: 1fr 1fr; }
+    .relatorio { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) { .escopo { grid-template-columns: 1fr; } }
+</style>

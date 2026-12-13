@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arbtech.com.br/sitemap-index.xml

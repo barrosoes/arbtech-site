@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro'
+import TopoDePagina from '../../components/TopoDePagina.astro'
+import { SITE } from '../../data/site'
+---
+<Base titulo="Privacidade e LGPD" descricao="Como a ArbTech trata os dados pessoais enviados pelo site, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).">
+  <TopoDePagina titulo="Privacidade e LGPD" chamada="O que fazemos com os dados que você nos envia." />
+  <section class="secao secao--clara">
+    <div class="envoltorio prosa">
+      <p>Esta política explica como a ArbTech trata os dados pessoais recebidos pelo site <b>arbtech.com.br</b>, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+      <h2>Quais dados recebemos</h2>
+      <p>Só os que você mesmo envia ao entrar em contato: nome, empresa, e-mail ou telefone e a mensagem. O formulário deste site não grava nada; ele monta a mensagem e abre o seu WhatsApp ou e-mail para você conferir e enviar.</p>
+      <p>O site não usa cookies de publicidade nem ferramentas de rastreamento de terceiros.</p>
+      <h2>Para que usamos</h2>
+      <ul>
+        <li>Responder ao seu contato e marcar a conversa que você pediu.</li>
+        <li>Enviar a proposta e os documentos de um projeto, quando você solicitar.</li>
+      </ul>
+      <p>A base legal é o seu consentimento e, quando houver contrato, a execução do contrato e dos procedimentos preliminares a ele.</p>
+      <h2>Com quem compartilhamos</h2>
+      <p>Não vendemos nem cedemos seus dados. Eles ficam nos canais que você escolheu (WhatsApp ou e-mail) e no nosso sistema de atendimento, hospedado em infraestrutura própria.</p>
+      <h2>Por quanto tempo guardamos</h2>
+      <p>Enquanto a conversa ou o contrato estiver ativo, e depois pelo prazo exigido por lei. Fora isso, você pode pedir a exclusão a qualquer momento.</p>
+      <h2>Seus direitos</h2>
+      <p>Você pode pedir acesso, correção, portabilidade ou exclusão dos seus dados, e revogar o consentimento, pelos canais da página de <a href="/contato/">contato</a>.</p>
+      <h2>Atualizações</h2>
+      <p>Esta política pode mudar. A versão em vigor é sempre a publicada nesta página. Última atualização: dezembro de 2026.</p>
+      <p>{SITE.nome}, {SITE.cidade}.</p>
+    </div>
+  </section>
+</Base>

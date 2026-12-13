@@ -1,0 +1,27 @@
+---
+// Só para conteúdo que é de fato uma sequência: os números marcam a ordem.
+interface Props { itens: { titulo: string; texto: string }[]; clara?: boolean }
+const { itens, clara = false } = Astro.props
+---
+<ol class:list={['etapas', { 'etapas--clara': clara }]}>
+  {itens.map((e, i) => (
+    <li>
+      <span class="etapas__n" aria-hidden="true">{i + 1}</span>
+      <h3>{e.titulo}</h3>
+      <p>{e.texto}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .etapas { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; counter-reset: e; }
+  li { position: relative; padding: 28px 28px 28px 0; border-top: 2px solid rgba(92, 194, 255, .25); }
+  li::before { content: ''; position: absolute; top: -2px; left: 0; width: 48px; height: 2px; background: var(--ciano); }
+  .etapas__n { font-size: var(--t-4); font-weight: 300; color: var(--azul-claro); line-height: 1; display: block; margin-bottom: 18px; font-variant-numeric: tabular-nums; }
+  h3 { font-size: var(--t-2); margin-bottom: 8px; }
+  p { color: var(--nevoa); font-size: .98rem; max-width: 34ch; }
+  .etapas--clara li { border-top-color: var(--linha-clara); }
+  .etapas--clara li::before { background: var(--azul); }
+  .etapas--clara .etapas__n { color: #0A6FC2; }
+  .etapas--clara p { color: var(--tinta-2); }
+</style>

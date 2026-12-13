@@ -1,0 +1,64 @@
+---
+import { SITE, linkDoWhatsapp } from '../data/site'
+import { SERVICOS } from '../data/servicos'
+import { PRODUTOS } from '../data/produtos'
+
+const whatsapp = linkDoWhatsapp()
+const ano = new Date().getFullYear()
+---
+<footer class="rodape">
+  <div class="envoltorio rodape__grade">
+    <div class="rodape__marca">
+      <img src="/marca/logo-escuro.svg" alt="ArbTech" width="150" height="36" />
+      <p>Cloud, DevOps e Inteligência Artificial para empresas que precisam operar com segurança.</p>
+    </div>
+    <nav aria-label="Serviços">
+      <h2>Serviços</h2>
+      <ul>{SERVICOS.map((s) => <li><a href={`/servicos/${s.slug}/`}>{s.nome}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Produtos">
+      <h2>Produtos</h2>
+      <ul>{PRODUTOS.map((p) => <li><a href={`/produtos/${p.slug}/`}>{p.nome}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Empresa">
+      <h2>Empresa</h2>
+      <ul>
+        <li><a href="/casos/">Casos</a></li>
+        <li><a href="/diagnostico/">Diagnóstico</a></li>
+        <li><a href="/blog/">Conteúdo</a></li>
+        <li><a href="/sobre/">Sobre</a></li>
+        <li><a href="/contato/">Contato</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Contato</h2>
+      <ul>
+        {whatsapp && <li><a href={whatsapp}>WhatsApp</a></li>}
+        {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+        {SITE.linkedin && <li><a href={SITE.linkedin}>LinkedIn</a></li>}
+        {SITE.instagram && <li><a href={SITE.instagram}>Instagram</a></li>}
+        <li><a href={SITE.github}>GitHub</a></li>
+        <li>{SITE.cidade}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="envoltorio rodape__base">
+    <p>© {ano} ArbTech</p>
+    <a href="/lgpd/">Privacidade e LGPD</a>
+  </div>
+</footer>
+
+<style>
+  .rodape { border-top: 1px solid var(--linha-escura); padding-block: 64px 32px; background: var(--noite); }
+  .rodape__grade { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 40px; }
+  .rodape__marca img { height: 34px; width: auto; margin-bottom: 18px; }
+  .rodape__marca p { color: var(--nevoa); max-width: 30ch; font-size: .95rem; }
+  h2 { font-size: .95rem; font-weight: 600; color: var(--branco); margin-bottom: 14px; letter-spacing: 0; }
+  ul { list-style: none; display: grid; gap: 9px; font-size: .93rem; color: var(--nevoa); }
+  ul a { text-decoration: none; color: var(--nevoa); }
+  ul a:hover { color: var(--branco); }
+  .rodape__base { display: flex; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--linha-escura); font-size: .85rem; color: var(--nevoa-2); }
+  .rodape__base a { color: var(--nevoa-2); }
+  @media (max-width: 960px) { .rodape__grade { grid-template-columns: 1fr 1fr; } .rodape__marca { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .rodape__grade { grid-template-columns: 1fr; } .rodape__base { flex-direction: column; } }
+</style>

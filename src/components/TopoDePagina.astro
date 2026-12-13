@@ -1,0 +1,36 @@
+---
+interface Props { caminho?: { href: string; rotulo: string }[]; titulo: string; chamada?: string; texto?: string }
+const { caminho = [], titulo, chamada, texto } = Astro.props
+---
+<section class="topo">
+  <div class="envoltorio">
+    {caminho.length > 0 && (
+      <nav aria-label="Você está em" class="topo__caminho">
+        <ol>
+          <li><a href="/">Início</a></li>
+          {caminho.map((c) => <li><a href={c.href}>{c.rotulo}</a></li>)}
+        </ol>
+      </nav>
+    )}
+    <h1>{titulo}</h1>
+    {chamada && <p class="topo__chamada">{chamada}</p>}
+    {texto && <p class="topo__texto">{texto}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .topo {
+    padding-block: clamp(48px, 7vw, 96px) clamp(48px, 7vw, 88px);
+    background: radial-gradient(900px 420px at 100% 0%, rgba(126, 73, 252, .24), transparent 65%),
+                radial-gradient(700px 380px at 0% 100%, rgba(19, 150, 251, .16), transparent 65%), var(--noite);
+    border-bottom: 1px solid var(--linha-escura);
+  }
+  .topo__caminho ol { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; font-size: .88rem; color: var(--nevoa-2); margin-bottom: 26px; }
+  .topo__caminho li + li::before { content: '/'; margin-right: 8px; color: var(--nevoa-2); }
+  .topo__caminho a { color: var(--nevoa); text-decoration: none; }
+  .topo__caminho a:hover { color: var(--branco); }
+  h1 { font-size: var(--t-6); letter-spacing: -0.03em; max-width: 20ch; }
+  .topo__chamada { margin-top: 20px; font-size: var(--t-3); line-height: 1.3; color: var(--branco); max-width: 34ch; font-weight: 400; }
+  .topo__texto { margin-top: 18px; font-size: var(--t-2); color: var(--nevoa); line-height: 1.5; max-width: 58ch; }
+</style>

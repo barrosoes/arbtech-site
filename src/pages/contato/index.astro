@@ -1,0 +1,150 @@
+---
+import Base from '../../layouts/Base.astro'
+import TopoDePagina from '../../components/TopoDePagina.astro'
+import { SITE, linkDoWhatsapp } from '../../data/site'
+import { SERVICOS } from '../../data/servicos'
+import { PRODUTOS } from '../../data/produtos'
+
+const whatsapp = linkDoWhatsapp()
+---
+<Base titulo="Fale com a ArbTech" descricao="Conte o seu cenário de cloud, DevOps ou IA. A primeira conversa, de 30 minutos, não tem custo.">
+  <TopoDePagina
+    caminho={[{ href: '/contato/', rotulo: 'Contato' }]}
+    titulo="Fale com a ArbTech"
+    chamada="Conte o cenário. A primeira conversa, de 30 minutos, não tem custo."
+  />
+  <section class="secao secao--clara">
+    <div class="envoltorio grade">
+      <form id="contato" class="form" novalidate data-whatsapp={SITE.whatsapp} data-email={SITE.email}>
+        <div class="campo">
+          <label for="nome">Seu nome</label>
+          <input id="nome" name="nome" autocomplete="name" required />
+        </div>
+        <div class="campo">
+          <label for="empresa">Empresa</label>
+          <input id="empresa" name="empresa" autocomplete="organization" />
+        </div>
+        <div class="campo">
+          <label for="retorno">E-mail ou WhatsApp para retorno</label>
+          <input id="retorno" name="retorno" required />
+        </div>
+        <div class="campo">
+          <label for="nuvem">Onde roda hoje</label>
+          <select id="nuvem" name="nuvem">
+            <option>Ainda não sei</option>
+            <option>VPS ou servidor próprio</option>
+            <option>Oracle Cloud (OCI)</option>
+            <option>AWS</option>
+            <option>Google Cloud</option>
+            <option>Azure</option>
+            <option>Mais de uma nuvem</option>
+          </select>
+        </div>
+        <div class="campo campo--largo">
+          <label for="assunto">Sobre o que quer conversar</label>
+          <select id="assunto" name="assunto">
+            <option>Diagnóstico de 5 dias</option>
+            {SERVICOS.map((s) => <option>{s.nome}</option>)}
+            {PRODUTOS.map((p) => <option>{p.nome}</option>)}
+            <option>Outro assunto</option>
+          </select>
+        </div>
+        <div class="campo campo--largo">
+          <label for="mensagem">Conte um pouco do cenário</label>
+          <textarea id="mensagem" name="mensagem" rows="6" required placeholder="O que existe hoje, o que incomoda e o que precisa acontecer."></textarea>
+        </div>
+        <label class="aceite campo--largo">
+          <input type="checkbox" name="aceite" required />
+          <span>Concordo que a ArbTech use estes dados para responder ao meu contato, conforme a <a href="/lgpd/">política de privacidade</a>.</span>
+        </label>
+        <p class="erro campo--largo" role="alert" hidden></p>
+        <div class="campo--largo envio">
+          <button class="botao botao--primario" type="submit">{SITE.whatsapp ? 'Enviar pelo WhatsApp' : 'Enviar por e-mail'}</button>
+          <p class="nota">A mensagem abre já preenchida no {SITE.whatsapp ? 'WhatsApp' : 'seu e-mail'} e você confere antes de enviar. Nada fica guardado neste site.</p>
+        </div>
+      </form>
+
+      <aside class="canais">
+        <h2>Outros caminhos</h2>
+        <ul>
+          {whatsapp && <li><a href={whatsapp}>WhatsApp</a><span>Resposta no mesmo dia útil</span></li>}
+          {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a><span>Para propostas e documentos</span></li>}
+          {SITE.linkedin && <li><a href={SITE.linkedin}>LinkedIn</a><span>Novidades e artigos</span></li>}
+          <li><a href="/diagnostico/">Diagnóstico de 5 dias</a><span>Para começar com um plano</span></li>
+        </ul>
+        <h2>O que acontece depois</h2>
+        <ol>
+          <li>Respondemos para marcar uma conversa de 30 minutos.</li>
+          <li>Na conversa, entendemos o cenário e dizemos com franqueza se podemos ajudar.</li>
+          <li>Se fizer sentido, você recebe uma proposta objetiva, com escopo e prazo.</li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('contato') as HTMLFormElement | null
+  form?.addEventListener('submit', (ev) => {
+    ev.preventDefault()
+    const erro = form.querySelector<HTMLElement>('.erro')!
+    if (!form.checkValidity()) {
+      erro.textContent = 'Preencha nome, contato para retorno e a mensagem, e marque o aceite da política de privacidade.'
+      erro.hidden = false
+      form.querySelector<HTMLElement>(':invalid')?.focus()
+      return
+    }
+    erro.hidden = true
+    const d = new FormData(form)
+    const texto = [
+      'Olá! Vim pelo site da ArbTech.',
+      `Nome: ${d.get('nome')}`,
+      d.get('empresa') ? `Empresa: ${d.get('empresa')}` : '',
+      `Retorno: ${d.get('retorno')}`,
+      `Ambiente: ${d.get('nuvem')}`,
+      `Assunto: ${d.get('assunto')}`,
+      '',
+      String(d.get('mensagem') ?? ''),
+    ].filter((l) => l !== null).join('\n')
+    const whatsapp = form.dataset.whatsapp
+    const email = form.dataset.email
+    if (whatsapp) {
+      window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener')
+    } else if (email) {
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Contato pelo site: ${d.get('assunto')}`)}&body=${encodeURIComponent(texto)}`
+    } else {
+      erro.textContent = 'O envio ainda não está configurado. Tente de novo em breve.'
+      erro.hidden = false
+    }
+  })
+</script>
+
+<style>
+  .grade { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(40px, 6vw, 88px); }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 24px; }
+  .campo { display: grid; gap: 8px; }
+  .campo--largo { grid-column: 1 / -1; }
+  label { font-weight: 600; font-size: .95rem; }
+  input, select, textarea {
+    font: inherit; color: var(--tinta); background: var(--branco);
+    border: 1px solid var(--linha-clara); border-radius: 10px; padding: 12px 14px; min-height: 48px; width: 100%;
+  }
+  textarea { resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--azul); outline-offset: 1px; border-color: var(--azul); }
+  .aceite { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; color: var(--tinta-2); }
+  .aceite input { width: 20px; min-height: 20px; height: 20px; margin-top: 3px; flex: none; }
+  .aceite a { color: #0A6FC2; }
+  .erro { color: #B42318; font-weight: 600; }
+  .envio { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; }
+  .nota { color: var(--tinta-2); font-size: .9rem; max-width: 46ch; }
+
+  .canais h2 { font-size: var(--t-2); margin-bottom: 14px; }
+  .canais h2:not(:first-child) { margin-top: 40px; }
+  .canais ul { list-style: none; display: grid; }
+  .canais li { display: grid; gap: 2px; padding: 14px 0; border-top: 1px solid var(--linha-clara); }
+  .canais li a { font-weight: 600; color: #0A6FC2; text-decoration: none; }
+  .canais li span { color: var(--tinta-2); font-size: .92rem; }
+  .canais ol { padding-left: 1.2em; display: grid; gap: 10px; color: var(--tinta-2); }
+
+  @media (max-width: 860px) { .grade, .form { grid-template-columns: 1fr; } }
+</style>

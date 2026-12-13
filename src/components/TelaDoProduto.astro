@@ -1,0 +1,118 @@
+---
+// Telas ilustradas dos produtos, feitas em HTML: mostram o fluxo real sem expor dados de clientes.
+interface Props { produto: 'central-de-agentes' | 'crm-com-ia' | 'aiops-e-atendimento' | string }
+const { produto } = Astro.props
+---
+<div class="tela" aria-hidden="true">
+  {produto === 'central-de-agentes' && (
+    <div class="central">
+      <aside class="central__lado">
+        <p class="t-forte">Equipe</p>
+        <ul>
+          <li><span class="av av--1">S</span>Sofia<small>Atendimento</small></li>
+          <li><span class="av av--2">I</span>Igor<small>Prospecção</small></li>
+          <li><span class="av av--3">C</span>Camila<small>Conteúdo</small></li>
+          <li><span class="av av--4">D</span>Diego<small>Propostas</small></li>
+        </ul>
+      </aside>
+      <div class="central__corpo">
+        <div class="msg msg--cliente">Vocês fazem migração da VPS para a nuvem? Quanto custa?</div>
+        <div class="msg msg--agente">Fazemos, sim. Para dar um valor eu preciso entender o tamanho do ambiente. Posso te fazer três perguntas rápidas?</div>
+        <div class="aprovacao">
+          <p class="t-forte">Diego quer enviar uma proposta</p>
+          <p>Diagnóstico de 5 dias para a migração. Valor e prazo conforme a tabela do Cérebro.</p>
+          <div class="botoes"><span class="b b--sim">Aprovar</span><span class="b">Editar</span><span class="b">Recusar</span></div>
+        </div>
+      </div>
+    </div>
+  )}
+  {produto === 'crm-com-ia' && (
+    <div class="crm">
+      {[
+        { etapa: 'Novos', itens: [['Apartamento 2 quartos', 'pelo WhatsApp'], ['Casa com quintal', 'pela vitrine']] },
+        { etapa: 'Qualificados', itens: [['Sala comercial', 'visita sábado, 10h']] },
+        { etapa: 'Proposta', itens: [['Cobertura', 'contrato em revisão']] },
+        { etapa: 'Fechados', itens: [['Aluguel 3 quartos', 'vistoria feita']] },
+      ].map((coluna) => (
+        <div class="crm__coluna">
+          <p class="t-forte">{coluna.etapa}</p>
+          {coluna.itens.map(([titulo, apoio]) => (
+            <div class="crm__card"><p>{titulo}</p><small>{apoio}</small></div>
+          ))}
+        </div>
+      ))}
+      <div class="crm__ia"><span class="ia">IA</span>Atendente qualificou 2 leads e marcou 1 visita hoje</div>
+    </div>
+  )}
+  {produto === 'aiops-e-atendimento' && (
+    <div class="aiops">
+      <div class="aiops__fila">
+        <p class="t-forte">Fila de chamados</p>
+        <ul>
+          <li><span class="pri pri--alta">Alta</span>Pagamentos fora do ar<small>em atendimento</small></li>
+          <li><span class="pri pri--media">Média</span>Lentidão no painel<small>aberto</small></li>
+          <li><span class="pri pri--baixa">Baixa</span>Acesso para novo usuário<small>aguardando</small></li>
+        </ul>
+      </div>
+      <div class="aiops__relatorio">
+        <p class="t-forte">Relatório do agente</p>
+        <p><b>Causa provável:</b> o deployment de pagamentos foi escalado para zero réplicas pelo último sync.</p>
+        <p><b>Plano:</b> restaurar 2 réplicas e conferir o readiness.</p>
+        <div class="botoes"><span class="b">Gerar plano</span><span class="b b--sim">Aprovar e executar</span></div>
+      </div>
+    </div>
+  )}
+</div>
+
+<style>
+  .tela {
+    border-radius: 16px; padding: 16px;
+    background: linear-gradient(160deg, #0F2150, #08102A);
+    border: 1px solid rgba(92, 194, 255, .2);
+    box-shadow: 0 30px 60px -36px rgba(19, 150, 251, .6);
+    color: #DCE6F6; font-size: .82rem; line-height: 1.45;
+  }
+  .t-forte { font-weight: 600; color: var(--branco); margin-bottom: 8px; }
+  small { display: block; color: var(--nevoa-2); font-size: .74rem; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .b { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--linha-escura); font-weight: 600; font-size: .74rem; color: var(--nevoa); }
+  .b--sim { background: var(--azul); border-color: var(--azul); color: var(--branco); }
+
+  .central { display: grid; grid-template-columns: 150px 1fr; gap: 14px; }
+  .central__lado ul { list-style: none; display: grid; gap: 10px; }
+  .central__lado li { display: grid; grid-template-columns: 26px 1fr; column-gap: 8px; align-items: center; }
+  .central__lado small { grid-column: 2; }
+  .av { grid-row: span 2; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .72rem; color: var(--noite); }
+  .av--1 { background: var(--ciano); } .av--2 { background: var(--azul-claro); } .av--3 { background: #B9A2FF; } .av--4 { background: #8FE3C3; }
+  .central__corpo { display: grid; gap: 10px; align-content: start; }
+  .msg { padding: 9px 12px; border-radius: 12px; max-width: 88%; }
+  .msg--cliente { background: rgba(167, 182, 209, .12); }
+  .msg--agente { background: rgba(19, 150, 251, .18); justify-self: end; }
+  .aprovacao { padding: 12px; border-radius: 12px; border: 1px solid rgba(255, 200, 87, .35); background: rgba(255, 200, 87, .07); }
+  .aprovacao .t-forte { color: var(--espera); margin-bottom: 4px; }
+
+  .crm { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .crm__coluna { display: grid; gap: 8px; align-content: start; padding: 10px; border-radius: 12px; background: rgba(5, 10, 31, .45); }
+  .crm__card { padding: 9px 10px; border-radius: 10px; background: rgba(19, 37, 79, .9); border: 1px solid var(--linha-escura); }
+  .crm__card p { color: var(--branco); font-weight: 500; }
+  .crm__ia { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; background: rgba(23, 230, 251, .08); border: 1px solid rgba(23, 230, 251, .25); }
+  .ia { font-weight: 700; font-size: .7rem; padding: 3px 7px; border-radius: 6px; background: var(--ciano); color: var(--noite); }
+
+  .aiops { display: grid; grid-template-columns: 1fr 1.1fr; gap: 14px; }
+  .aiops__fila ul { list-style: none; display: grid; gap: 8px; }
+  .aiops__fila li { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; padding: 9px 10px; border-radius: 10px; background: rgba(5, 10, 31, .45); }
+  .aiops__fila small { grid-column: 2; }
+  .pri { grid-row: span 2; align-self: start; font-size: .68rem; font-weight: 700; padding: 3px 7px; border-radius: 6px; }
+  .pri--alta { background: rgba(255, 107, 107, .2); color: #FF9B9B; }
+  .pri--media { background: rgba(255, 200, 87, .18); color: var(--espera); }
+  .pri--baixa { background: rgba(92, 194, 255, .18); color: var(--azul-claro); }
+  .aiops__relatorio { padding: 12px; border-radius: 12px; background: rgba(5, 10, 31, .55); border: 1px solid var(--linha-escura); display: grid; gap: 8px; align-content: start; }
+  .aiops__relatorio b { color: var(--ciano); font-weight: 600; }
+
+  @media (max-width: 640px) {
+    .central { grid-template-columns: 1fr; }
+    .central__lado { display: none; }
+    .crm { grid-template-columns: 1fr 1fr; }
+    .aiops { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+import { linkDoWhatsapp } from '../data/site'
+
+interface Props { titulo?: string; texto?: string; mensagem?: string }
+const {
+  titulo = 'Conte o cenário. A gente volta com um caminho.',
+  texto = 'Uma conversa de 30 minutos, sem custo, para entender o ambiente, o que incomoda e o que dá para fazer primeiro.',
+  mensagem,
+} = Astro.props
+const whatsapp = linkDoWhatsapp(mensagem)
+---
+<section class="chamada">
+  <div class="envoltorio chamada__grade">
+    <div>
+      <h2>{titulo}</h2>
+      <p>{texto}</p>
+    </div>
+    <div class="chamada__acoes">
+      <a class="botao botao--primario" href="/contato/">Agendar uma conversa</a>
+      {whatsapp ? <a class="botao botao--fantasma" href={whatsapp}>Chamar no WhatsApp</a> : <a class="botao botao--fantasma" href="/diagnostico/">Conhecer o diagnóstico</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .chamada {
+    position: relative; overflow: hidden;
+    padding-block: clamp(64px, 9vw, 112px);
+    background: radial-gradient(900px 420px at 85% 120%, rgba(126, 73, 252, .35), transparent 70%),
+                radial-gradient(700px 360px at 0% -20%, rgba(19, 150, 251, .28), transparent 70%),
+                var(--marinho);
+  }
+  .chamada__grade { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; }
+  h2 { font-size: var(--t-5); max-width: 20ch; }
+  p { margin-top: 16px; color: var(--nevoa); font-size: var(--t-2); max-width: 46ch; line-height: 1.5; }
+  .chamada__acoes { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; }
+  @media (max-width: 860px) { .chamada__grade { grid-template-columns: 1fr; } .chamada__acoes { justify-content: flex-start; } }
+</style>

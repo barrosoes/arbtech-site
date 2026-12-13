@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro'
+import TopoDePagina from '../../components/TopoDePagina.astro'
+import ChamadaFinal from '../../components/ChamadaFinal.astro'
+import { CASOS } from '../../data/casos'
+---
+<Base titulo="Casos de Cloud, Kubernetes, AIOps e agentes de IA" descricao="Projetos entregues pela ArbTech: migração de VPS para Kubernetes, central de chamados com IA em Google Cloud, agente de AIOps e Central de Agentes própria.">
+  <TopoDePagina
+    caminho={[{ href: '/casos/', rotulo: 'Casos' }]}
+    titulo="Casos"
+    chamada="O contexto, o que fizemos e o que mudou."
+    texto="Não citamos clientes pelo nome sem autorização. Os detalhes técnicos estão aqui; os números, só quando foram medidos."
+  />
+  <section class="secao secao--clara">
+    <div class="envoltorio lista">
+      {CASOS.map((c) => (
+        <article id={c.slug}>
+          <header>
+            <p class="cliente">{c.cliente}</p>
+            <p class="frente">{c.frente}</p>
+          </header>
+          <div class="corpo">
+            <h2>{c.titulo}</h2>
+            <h3>Contexto</h3>
+            <p>{c.contexto}</p>
+            <h3>O que fizemos</h3>
+            <ul>{c.feito.map((f) => <li>{f}</li>)}</ul>
+            <h3>O que mudou</h3>
+            <ul>{c.resultado.map((r) => <li>{r}</li>)}</ul>
+            <ul class="tecnologias">{c.stack.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <ChamadaFinal />
+</Base>
+
+<style>
+  .lista { display: grid; gap: 0; }
+  article { display: grid; grid-template-columns: 1fr 2.4fr; gap: 40px; padding: 56px 0; border-top: 1px solid var(--linha-clara); scroll-margin-top: 96px; }
+  article:first-child { border-top: 0; padding-top: 0; }
+  .cliente { font-weight: 600; color: #0A6FC2; }
+  .frente { margin-top: 6px; color: var(--tinta-2); font-size: .95rem; }
+  h2 { font-size: var(--t-4); max-width: 26ch; margin-bottom: 8px; }
+  h3 { font-size: var(--t-1); font-weight: 600; margin: 22px 0 8px; color: var(--tinta); }
+  .corpo > p { color: var(--tinta-2); max-width: 64ch; }
+  .corpo > ul:not(.tecnologias) { padding-left: 1.15em; color: var(--tinta-2); display: grid; gap: 6px; max-width: 64ch; }
+  .tecnologias { margin-top: 24px; }
+  @media (max-width: 860px) { article { grid-template-columns: 1fr; gap: 12px; } }
+</style>

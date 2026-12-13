@@ -1,0 +1,39 @@
+# Site da ArbTech em arbtech.com.br e www.
+# Convive com o Ingress "crm" (namespace crm-sgl), que continua dono de /api, /crm, /imovel
+# e /privacidade nestes hosts: no ingress-nginx o caminho mais específico vence, então
+# este "/" Prefix só recebe o que o CRM não declara. O CRM precisa tirar o "/" Exact dele.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: site
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - arbtech.com.br
+        - www.arbtech.com.br
+      secretName: arbtech-site-tls
+  rules:
+    - host: arbtech.com.br
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: site
+                port:
+                  number: 80
+    - host: www.arbtech.com.br
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: site
+                port:
+                  number: 80

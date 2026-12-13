@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro'
+import TopoDePagina from '../../components/TopoDePagina.astro'
+import ChamadaFinal from '../../components/ChamadaFinal.astro'
+import { SITE } from '../../data/site'
+
+const plataformas = [
+  { grupo: 'Nuvens', itens: ['Oracle Cloud (OCI)', 'AWS', 'Google Cloud', 'Azure', 'Cloudflare'] },
+  { grupo: 'Plataforma', itens: ['Kubernetes (OKE, GKE, EKS, AKS)', 'Cloud Run', 'Docker', 'Argo CD', 'Helm', 'Kustomize'] },
+  { grupo: 'Automação', itens: ['Terraform', 'Ansible', 'GitHub Actions', 'Cloud Build', 'GitLab CI'] },
+  { grupo: 'Dados e observabilidade', itens: ['PostgreSQL', 'Redis', 'Prometheus', 'Grafana', 'Loki', 'Tempo'] },
+  { grupo: 'IA', itens: ['Claude', 'OpenAI', 'Gemini', 'MCP', 'RAG', 'LangChain'] },
+]
+---
+<Base titulo="Sobre a ArbTech" descricao="A ArbTech é uma empresa de Cloud, DevOps e Inteligência Artificial que constrói e opera os próprios produtos com o mesmo método que leva aos clientes.">
+  <TopoDePagina
+    caminho={[{ href: '/sobre/', rotulo: 'Sobre' }]}
+    titulo="Sobre a ArbTech"
+    chamada="Engenharia de infraestrutura com IA aplicada à operação."
+  />
+
+  <section class="secao secao--clara">
+    <div class="envoltorio historia">
+      <h2 class="titulo-secao">Por que existimos</h2>
+      <div class="prosa">
+        <p>A ArbTech nasceu de um incômodo: ver empresas pagando caro por infraestrutura que ninguém entendia direito, com deploys que dependiam de uma pessoa e incidentes descobertos pelo cliente.</p>
+        <p>Começamos migrando aplicações de VPS e de data center para a nuvem e para Kubernetes, sempre com GitOps, documentação e plano de volta. Com a chegada dos agentes de IA, passamos a colocar a inteligência artificial dentro da operação: agentes que investigam alertas, atendem clientes e cuidam de tarefas repetidas, sempre pedindo aprovação antes de mudar o que importa.</p>
+        <p>Hoje construímos e operamos nossos próprios produtos, como a Central de Agentes, o CRM com IA e o agente de AIOps, nos mesmos clusters e com o mesmo método que levamos aos clientes. Quando recomendamos algo, é porque já usamos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="envoltorio crencas">
+      <h2 class="titulo-secao">Como pensamos</h2>
+      <dl>
+        <div><dt>Diagnóstico antes de mudança</dt><dd>Ninguém deveria mexer na sua produção sem antes entender como ela funciona.</dd></div>
+        <div><dt>Reversível por padrão</dt><dd>Mudanças pequenas, com volta ensaiada. A coragem vem do plano B.</dd></div>
+        <div><dt>IA com responsabilidade</dt><dd>Agentes leem, preparam e sugerem. Decisões que importam continuam humanas.</dd></div>
+        <div><dt>Autonomia do cliente</dt><dd>Tudo no seu nome e documentado. Você pode seguir sem nós a qualquer momento.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="secao secao--marinho">
+    <div class="envoltorio">
+      <div class="cabeca-secao">
+        <h2 class="titulo-secao">Com o que trabalhamos</h2>
+        <p class="apoio">Escolhemos a ferramenta pelo problema. Estas são as que usamos no dia a dia.</p>
+      </div>
+      <dl class="plataformas">
+        {plataformas.map((p) => (
+          <div><dt>{p.grupo}</dt><dd>{p.itens.join(', ')}</dd></div>
+        ))}
+      </dl>
+      <p class="codigo">Parte do nosso trabalho é aberto: <a class="link-seta" href={SITE.github}>veja no GitHub</a>.</p>
+    </div>
+  </section>
+
+  <ChamadaFinal />
+</Base>
+
+<style>
+  .historia { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; }
+  .historia .prosa { font-size: var(--t-2); line-height: 1.6; color: var(--tinta-2); }
+  .crencas { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; }
+  .crencas dl { margin: 0; display: grid; }
+  .crencas div { padding: 22px 0; border-top: 1px solid var(--linha-escura); }
+  .crencas dt { font-size: var(--t-2); font-weight: 600; }
+  .crencas dd { margin: 6px 0 0; color: var(--nevoa); }
+  .plataformas { margin: 0; display: grid; }
+  .plataformas div { display: grid; grid-template-columns: 1fr 2.4fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--linha-escura); }
+  .plataformas dt { font-weight: 600; }
+  .plataformas dd { margin: 0; color: #C7D3E8; }
+  .codigo { margin-top: 36px; color: var(--nevoa); }
+  @media (max-width: 860px) { .historia, .crencas, .plataformas div { grid-template-columns: 1fr; gap: 12px; } }
+</style>

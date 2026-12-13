@@ -1,0 +1,18 @@
+# Aplicar uma vez: kubectl apply -f k8s/argocd-application.yaml (fica fora do kustomization).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: arbtech-site
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/barrosoes/arbtech-site.git
+    targetRevision: main
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: arbtech-site
+  syncPolicy:
+    automated: { selfHeal: true }
+    syncOptions: [CreateNamespace=true]

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro'
+---
+<Base titulo="Página não encontrada">
+  <section class="secao">
+    <div class="envoltorio nf">
+      <p class="codigo">404</p>
+      <h1>Esta página não existe ou mudou de endereço.</h1>
+      <p>Se você procurava um imóvel da vitrine, ela agora fica em <a class="link-seta" href="https://vitrine.arbtech.com.br/">vitrine.arbtech.com.br</a>.</p>
+      <div class="acoes">
+        <a class="botao botao--primario" href="/">Ir para o início</a>
+        <a class="botao botao--fantasma" href="/contato/">Falar com a ArbTech</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { display: grid; gap: 20px; max-width: 760px; }
+  .codigo { font-size: var(--t-7); font-weight: 300; background: var(--gradiente); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1; }
+  h1 { font-size: var(--t-5); }
+  p { color: var(--nevoa); font-size: var(--t-2); }
+  .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+</style>

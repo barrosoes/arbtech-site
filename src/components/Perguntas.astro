@@ -1,0 +1,27 @@
+---
+interface Props { itens: { pergunta: string; resposta: string }[]; titulo?: string }
+const { itens, titulo = 'Perguntas que sempre aparecem' } = Astro.props
+---
+<div class="perguntas">
+  <h2 class="titulo-secao">{titulo}</h2>
+  <div class="perguntas__lista">
+    {itens.map((i) => (
+      <details>
+        <summary>{i.pergunta}</summary>
+        <p>{i.resposta}</p>
+      </details>
+    ))}
+  </div>
+</div>
+
+<style>
+  .perguntas { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; }
+  .perguntas__lista { border-top: 1px solid var(--linha-clara); }
+  details { border-bottom: 1px solid var(--linha-clara); }
+  summary { cursor: pointer; list-style: none; padding: 22px 40px 22px 0; position: relative; font-weight: 600; font-size: var(--t-2); line-height: 1.35; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; position: absolute; right: 4px; top: 18px; font-size: 1.6rem; font-weight: 400; color: #0A6FC2; transition: transform .2s ease; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { padding: 0 0 24px; color: var(--tinta-2); max-width: 62ch; }
+  @media (max-width: 860px) { .perguntas { grid-template-columns: 1fr; gap: 24px; } }
+</style>

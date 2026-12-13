@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro'
+import TopoDePagina from '../../components/TopoDePagina.astro'
+import ChamadaFinal from '../../components/ChamadaFinal.astro'
+import { SERVICOS } from '../../data/servicos'
+---
+<Base titulo="Serviços de Cloud, DevOps e IA" descricao="Cloud e migração, Kubernetes e GitOps, CI/CD e Infraestrutura como Código, observabilidade e AIOps, DevSecOps e agentes de IA para empresas.">
+  <TopoDePagina
+    caminho={[{ href: '/servicos/', rotulo: 'Serviços' }]}
+    titulo="Serviços"
+    chamada="Infraestrutura que se explica, entrega que se repete e IA que pede licença."
+    texto="Seis frentes que se conectam. Dá para contratar uma só, mas a maioria dos projetos começa por uma e puxa a seguinte."
+  />
+  <section class="secao">
+    <div class="envoltorio">
+      <div class="lista">
+        {SERVICOS.map((s) => (
+          <article>
+            <h2><a href={`/servicos/${s.slug}/`}>{s.nome}</a></h2>
+            <p class="chamada">{s.chamada}</p>
+            <p class="resumo">{s.resumo}</p>
+            <ul class="tecnologias">{s.tecnologias.slice(0, 6).map((t) => <li>{t}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <ChamadaFinal />
+</Base>
+
+<style>
+  .lista { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; }
+  article { padding: 36px 0 40px; border-top: 1px solid var(--linha-escura); display: grid; gap: 12px; align-content: start; }
+  h2 { font-size: var(--t-4); }
+  h2 a { text-decoration: none; }
+  h2 a:hover { color: var(--ciano); }
+  .chamada { font-size: var(--t-2); line-height: 1.4; color: var(--branco); max-width: 34ch; }
+  .resumo { color: var(--nevoa); max-width: 52ch; margin-bottom: 6px; }
+  @media (max-width: 860px) { .lista { grid-template-columns: 1fr; } }
+</style>

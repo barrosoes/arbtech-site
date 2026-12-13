@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import TopoDePagina from '../../components/TopoDePagina.astro'
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.data.getTime() - a.data.data.getTime())
+const fmt = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })
+---
+<Base titulo="Conteúdo sobre Cloud, DevOps e IA" descricao="Artigos práticos sobre migração para a nuvem, Kubernetes, GitOps, observabilidade e agentes de IA, escritos a partir de projetos reais.">
+  <TopoDePagina caminho={[{ href: '/blog/', rotulo: 'Conteúdo' }]} titulo="Conteúdo" chamada="O que aprendemos nos projetos, escrito para quem vai colocar a mão na massa." />
+  <section class="secao secao--clara">
+    <div class="envoltorio lista">
+      {posts.map((p) => (
+        <article>
+          <p class="meta">{p.data.tema}, {fmt.format(p.data.data)}, {p.data.leitura} min de leitura</p>
+          <h2><a href={`/blog/${p.id}/`}>{p.data.titulo}</a></h2>
+          <p>{p.data.descricao}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lista { display: grid; max-width: 860px; }
+  article { padding: 36px 0; border-top: 1px solid var(--linha-clara); display: grid; gap: 10px; }
+  article:first-child { border-top: 0; padding-top: 0; }
+  .meta { font-size: .9rem; color: var(--tinta-2); }
+  h2 { font-size: var(--t-4); }
+  h2 a { text-decoration: none; }
+  h2 a:hover { color: #0A6FC2; }
+  article > p:last-child { color: var(--tinta-2); max-width: 62ch; }
+</style>

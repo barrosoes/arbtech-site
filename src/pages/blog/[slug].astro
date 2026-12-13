@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import ChamadaFinal from '../../components/ChamadaFinal.astro'
+import { SITE } from '../../data/site'
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog')
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }))
+}
+const { post } = Astro.props
+const { Content } = await render(post)
+const fmt = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })
+const esquema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.titulo,
+  description: post.data.descricao,
+  datePublished: post.data.data.toISOString(),
+  author: { '@type': 'Organization', name: SITE.nome },
+  publisher: { '@type': 'Organization', name: SITE.nome, logo: { '@type': 'ImageObject', url: `${SITE.url}/marca/icone.svg` } },
+}
+---
+<Base titulo={post.data.titulo} descricao={post.data.descricao} esquema={esquema}>
+  <article>
+    <header class="cabeca">
+      <div class="envoltorio">
+        <nav aria-label="Você está em"><a href="/blog/">Conteúdo</a></nav>
+        <h1>{post.data.titulo}</h1>
+        <p class="meta">{post.data.tema}, {fmt.format(post.data.data)}, {post.data.leitura} min de leitura</p>
+      </div>
+    </header>
+    <div class="secao secao--clara corpo">
+      <div class="envoltorio"><div class="prosa"><Content /></div></div>
+    </div>
+  </article>
+  <ChamadaFinal />
+</Base>
+
+<style>
+  .cabeca { padding-block: clamp(48px, 7vw, 88px) 48px; background: radial-gradient(800px 380px at 100% 0%, rgba(126, 73, 252, .22), transparent 65%), var(--noite); }
+  nav a { color: var(--nevoa); text-decoration: none; font-size: .92rem; }
+  nav a:hover { color: var(--branco); }
+  h1 { margin-top: 18px; font-size: var(--t-6); max-width: 22ch; letter-spacing: -0.03em; }
+  .meta { margin-top: 18px; color: var(--nevoa); }
+  .corpo { padding-top: clamp(48px, 7vw, 80px); }
+  .prosa { margin-inline: auto; }
+</style>

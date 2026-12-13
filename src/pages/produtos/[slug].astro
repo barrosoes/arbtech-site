@@ -1,0 +1,138 @@
+---
+import Base from '../../layouts/Base.astro'
+import TopoDePagina from '../../components/TopoDePagina.astro'
+import TelaDoProduto from '../../components/TelaDoProduto.astro'
+import Etapas from '../../components/Etapas.astro'
+import Perguntas from '../../components/Perguntas.astro'
+import ChamadaFinal from '../../components/ChamadaFinal.astro'
+import { PRODUTOS, type Produto } from '../../data/produtos'
+import { servico } from '../../data/servicos'
+import { caso } from '../../data/casos'
+import { SITE } from '../../data/site'
+
+export function getStaticPaths() {
+  return PRODUTOS.map((p) => ({ params: { slug: p.slug }, props: { p } }))
+}
+const { p } = Astro.props as { p: Produto }
+const serv = servico(p.servico)
+const c = p.caso ? caso(p.caso) : undefined
+
+const esquema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: p.nome,
+    description: p.descricaoSeo,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    publisher: { '@type': 'Organization', name: SITE.nome, url: SITE.url },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.pergunta, acceptedAnswer: { '@type': 'Answer', text: f.resposta } })),
+  },
+]
+---
+<Base titulo={p.tituloSeo} descricao={p.descricaoSeo} esquema={esquema}>
+  <TopoDePagina caminho={[{ href: '/produtos/', rotulo: 'Produtos' }, { href: `/produtos/${p.slug}/`, rotulo: p.nome }]} titulo={p.nome} chamada={p.chamada}>
+    <div class="topo-produto">
+      <div>
+        <p class="texto">{p.resumo}</p>
+        <p class="para-quem"><b>Para quem:</b> {p.paraQuem}</p>
+        <div class="acoes">
+          <a class="botao botao--primario" href="/contato/">Ver uma demonstração</a>
+          <span class="status">{p.status}</span>
+        </div>
+      </div>
+      <TelaDoProduto produto={p.slug} />
+    </div>
+  </TopoDePagina>
+
+  <section class="secao secao--clara">
+    <div class="envoltorio">
+      <div class="cabeca-secao">
+        <h2 class="titulo-secao">O que vem dentro</h2>
+      </div>
+      <dl class="modulos">
+        {p.modulos.map((m) => (
+          <div><dt>{m.titulo}</dt><dd>{m.texto}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="envoltorio">
+      <div class="cabeca-secao">
+        <h2 class="titulo-secao">Um caso de uso, do começo ao fim</h2>
+      </div>
+      <Etapas itens={p.fluxo} />
+    </div>
+  </section>
+
+  <section class="secao secao--marinho">
+    <div class="envoltorio diferenciais">
+      <h2 class="titulo-secao">Por que é diferente</h2>
+      <ul>{p.diferenciais.map((d) => <li>{d}</li>)}</ul>
+      <div class="stack">
+        <h3>Construído com</h3>
+        <ul class="tecnologias">{p.stack.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  {c && (
+    <section class="secao secao--clara">
+      <div class="envoltorio caso">
+        <p class="caso__cliente">{c.cliente}</p>
+        <h2 class="titulo-secao">{c.titulo}</h2>
+        <p class="apoio">{c.contexto}</p>
+        <a class="link-seta" href={`/casos/#${c.slug}`}>Ler o caso completo</a>
+      </div>
+    </section>
+  )}
+
+  <section class="secao secao--clara faq">
+    <div class="envoltorio">
+      <Perguntas itens={p.faq} />
+      {serv && <p class="servico">Este produto faz parte da frente de <a class="link-seta" href={`/servicos/${serv.slug}/`}>{serv.nome}</a>.</p>}
+    </div>
+  </section>
+
+  <ChamadaFinal titulo={`Quer ver o ${p.nome} funcionando?`} texto="Mostramos o produto em uso, com o fluxo real, e conversamos sobre como ele encaixa na sua operação." mensagem={`Olá! Quero ver uma demonstração do ${p.nome}.`} />
+</Base>
+
+<style>
+  .topo-produto { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; margin-top: 28px; }
+  .texto { font-size: var(--t-2); color: var(--nevoa); line-height: 1.5; }
+  .para-quem { margin-top: 16px; color: #C7D3E8; }
+  .para-quem b { color: var(--branco); font-weight: 600; }
+  .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 28px; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ok); font-size: .92rem; }
+  .status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+
+  .modulos { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 48px; }
+  .modulos div { border-top: 2px solid var(--azul); padding-top: 18px; }
+  .modulos dt { font-size: var(--t-2); font-weight: 600; margin-bottom: 8px; }
+  .modulos dd { margin: 0; color: var(--tinta-2); }
+
+  .diferenciais { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px 56px; }
+  .diferenciais > ul { list-style: none; display: grid; }
+  .diferenciais > ul li { padding: 18px 0; border-top: 1px solid var(--linha-escura); font-size: var(--t-2); line-height: 1.4; }
+  .stack { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px 56px; margin-top: 32px; align-items: baseline; }
+  .stack h3 { font-size: var(--t-1); font-weight: 600; color: var(--nevoa); }
+  .stack .tecnologias { font-size: var(--t-1); color: var(--branco); }
+
+  .caso { display: grid; gap: 16px; max-width: 760px; }
+  .caso__cliente { font-weight: 600; color: #0A6FC2; }
+  .caso .link-seta { justify-self: start; }
+
+  .servico { margin-top: 40px; color: var(--tinta-2); }
+
+  @media (max-width: 960px) {
+    .topo-produto, .diferenciais, .stack { grid-template-columns: 1fr; }
+    .modulos { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) { .modulos { grid-template-columns: 1fr; } }
+</style>
