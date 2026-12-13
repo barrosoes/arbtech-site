@@ -4,10 +4,10 @@ export const SITE = {
   url: 'https://arbtech.com.br',
   descricao:
     'Cloud, DevOps e Inteligência Artificial para empresas que precisam operar com segurança: OCI, AWS, GCP e Azure, Kubernetes, GitOps, observabilidade e agentes de IA com aprovação humana.',
-  // Preencher antes de publicar. Formato do WhatsApp: só dígitos, com DDI e DDD (ex.: 5527999999999).
-  whatsapp: '',
-  email: '',
-  linkedin: '',
+  // WhatsApp: só dígitos, com DDI e DDD. Instagram vazio até a conta da ArbTech existir (vazio não aparece).
+  whatsapp: '5527997174483',
+  email: 'barrosoes@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/anderson-rodrigues-barroso/',
   instagram: '',
   github: 'https://github.com/barrosoes',
   cidade: 'Espírito Santo, Brasil',
