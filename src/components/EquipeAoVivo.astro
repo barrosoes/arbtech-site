@@ -6,7 +6,18 @@
 <div class="equipe" data-fase="aguardando">
   <canvas class="equipe__cena" aria-hidden="true"></canvas>
   <section class="painel" aria-label="Simulação de um incidente resolvido com um agente da ArbTech">
-    <p class="painel__barra"><span class="painel__luz" aria-hidden="true"></span>Simulação: time de agentes no cluster</p>
+    <div class="painel__barra">
+      <span class="painel__luz" aria-hidden="true"></span>
+      <p>Simulação: time de agentes no cluster</p>
+      <button type="button" class="painel__som" data-ligado="false" aria-label="Ligar som" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" />
+          <path class="som__ondas" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4" />
+          <path class="som__mudo" d="m16 9.5 5 5m0-5-5 5" />
+        </svg>
+        <span class="painel__som-texto">Ligar som</span>
+      </button>
+    </div>
     <div class="painel__passos">
       <div class="passo" data-passo="normal">
         <p class="passo__titulo">Cluster de produção</p>
@@ -36,6 +47,7 @@
 
 <script>
   import { aoAproximar } from '../scripts/cena3d/carregar'
+  import { criarSons } from '../scripts/sons'
   import type { Fase } from '../scripts/cena3d/equipe'
 
   const raiz = document.querySelector<HTMLElement>('.equipe')
@@ -44,8 +56,9 @@
     const parado = matchMedia('(prefers-reduced-motion: reduce)').matches
     let cena: { irPara(f: Fase): void } | undefined
     let espera: number | undefined
+    const sons = criarSons()
     const fase = () => raiz.dataset.fase as Fase
-    const irPara = (f: Fase) => { raiz.dataset.fase = f; cena?.irPara(f) }
+    const irPara = (f: Fase) => { raiz.dataset.fase = f; cena?.irPara(f); sons.irPara(f) }
 
     const roteiro: [Fase, number][] = [['normal', 1800], ['alerta', 2600], ['investigando', 4600], ['aguardando', 0]]
     const contar = (i = 0) => {
@@ -67,6 +80,25 @@
       if (parado) irPara('aguardando')
       else contar()
     })
+
+    // Som: começa sempre desligado; só o visitante liga.
+    const botaoSom = raiz.querySelector<HTMLButtonElement>('.painel__som')!
+    const textoSom = botaoSom.querySelector('.painel__som-texto')!
+    const mostrarSom = (ligado: boolean) => {
+      botaoSom.dataset.ligado = String(ligado)
+      const texto = ligado ? 'Desligar som' : 'Ligar som'
+      textoSom.textContent = texto
+      botaoSom.setAttribute('aria-label', texto)
+    }
+    if ('AudioContext' in window) {
+      botaoSom.hidden = false
+      botaoSom.addEventListener('click', async () => {
+        const ligar = botaoSom.dataset.ligado !== 'true'
+        mostrarSom(ligar)
+        try { await sons.alternar(ligar) } catch (e) { console.warn('Som indisponível:', e); mostrarSom(false) }
+      })
+      new IntersectionObserver(([e]) => sons.naTela(e.isIntersecting)).observe(raiz)
+    }
 
     if (!parado) contar()
     aoAproximar(canvas, async () => {
@@ -91,7 +123,15 @@
     box-shadow: 0 30px 70px -34px rgba(19, 150, 251, .6), inset 0 1px 0 rgba(255, 255, 255, .06);
   }
   .painel__barra { display: flex; align-items: center; gap: 10px; color: var(--nevoa); font-size: .82rem; }
-  .painel__luz { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); transition: background-color .3s ease; }
+  .painel__som {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-block: -8px; margin-right: -8px; padding: 0 12px;
+    background: none; border: 0; border-radius: 999px; color: var(--nevoa); font: 600 .82rem/1 var(--fonte); cursor: pointer; white-space: nowrap;
+  }
+  .painel__som[hidden] { display: none; }
+  .painel__som:hover { color: var(--branco); }
+  .painel__som[data-ligado='true'] { color: var(--ciano); }
+  .painel__som[data-ligado='true'] .som__mudo, .painel__som[data-ligado='false'] .som__ondas { display: none; }
+  .painel__luz { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); transition: background-color .3s ease; }
   [data-fase='alerta'] .painel__luz, [data-fase='aguardando'] .painel__luz { background: var(--espera); }
   [data-fase='investigando'] .painel__luz { background: var(--ciano); }
 
@@ -109,6 +149,7 @@
   [data-fase='resolvido'] [data-passo='resolvido'] { visibility: visible; opacity: 1; }
   @media (prefers-reduced-motion: no-preference) { .passo { transition: opacity .35s ease; } }
 
+  @media (max-width: 420px) { .painel__som-texto { display: none; } .painel__som { width: 44px; justify-content: center; padding: 0; } }
   @media (max-width: 960px) {
     .equipe { min-height: 0; padding-top: min(70vw, 430px); }
     .equipe__cena { top: -24px; width: min(100vw, 640px); height: min(76vw, 480px); }

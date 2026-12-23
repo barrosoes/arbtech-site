@@ -180,7 +180,7 @@ export async function montarEquipe(canvas: HTMLCanvasElement) {
   let fase: Fase = 'normal'
   let desde = 0, agora = 0, giro = 0, vezChamado = 0, tensao = 0
   const cor = new Color(), alvoCor = new Color(), p = new Vector3(), inverso = new Quaternion(), olhar = new Quaternion()
-  const casaChamado = new Vector3(0, 2.92, 0), foraChamado = new Vector3(0, 4.6, -1.5)
+  const casaChamado = new Vector3(0, 2.92, 0), foraChamado = new Vector3(0, 3.25, -0.4)
   chamado.grupo.position.copy(foraChamado)
 
   const estadoDe = (i: number, passou: number): Estado => {
