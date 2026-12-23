@@ -81,7 +81,8 @@ const larguraPequena = t.capaPequena.match(/-(\d+)\.webp$/)![1]
   }
   .tela-real__barra { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid var(--linha-escura); background: rgba(19, 37, 79, .6); }
   .tela-real__barra span { width: 10px; height: 10px; border-radius: 50%; background: rgba(167, 182, 209, .28); }
-  .tela-real__barra p { margin: 0 auto; padding: 3px 14px; border-radius: 6px; background: rgba(5, 10, 31, .6); color: var(--nevoa); font-size: .78rem; }
+  .tela-real__barra p { margin: 0 auto; padding: 3px 14px; border-radius: 6px; background: rgba(5, 10, 31, .6); color: var(--nevoa); font-size: .78rem; white-space: nowrap; }
+  @media (max-width: 480px) { .tela-real__barra { gap: 5px; padding: 8px 10px; } .tela-real__barra span { width: 7px; height: 7px; } .tela-real__barra p { padding: 3px 8px; font-size: .68rem; } }
   .tela-real__quadro { position: relative; }
   .tela-real__quadro img, .tela-real__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .tela-real__video { opacity: 0; transition: opacity .4s ease; }
