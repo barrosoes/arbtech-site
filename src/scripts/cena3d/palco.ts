@@ -17,7 +17,9 @@ export interface Quadro {
 
 interface Opcoes {
   /** Raio do conteúdo, em unidades da cena, que precisa caber no quadro. */
-  raio: number
+  raio?: number
+  /** Para conteúdo mais largo que alto: metade da largura e metade da altura que precisam caber. */
+  caixa?: [number, number]
   /** De onde a câmera olha para a origem (só a direção importa). */
   direcao: [number, number, number]
 }
@@ -28,7 +30,7 @@ export const menosMovimento = () => matchMedia('(prefers-reduced-motion: reduce)
 export const aproximar = (atual: number, alvo: number, ritmo: number, dt: number) =>
   atual + (alvo - atual) * (1 - Math.exp(-ritmo * dt))
 
-export function criarPalco(canvas: HTMLCanvasElement, { raio, direcao }: Opcoes) {
+export function criarPalco(canvas: HTMLCanvasElement, { raio = 1, caixa, direcao }: Opcoes) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' })
   renderer.toneMapping = NeutralToneMapping
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75))
@@ -63,7 +65,9 @@ export function criarPalco(canvas: HTMLCanvasElement, { raio, direcao }: Opcoes)
     camera.aspect = l / a
     const meio = (camera.fov * Math.PI) / 360
     const menor = Math.min(meio, Math.atan(Math.tan(meio) * camera.aspect))
-    const distancia = raio / Math.sin(menor)
+    const distancia = caixa
+      ? Math.max(caixa[1], caixa[0] / camera.aspect) / Math.tan(meio)
+      : raio / Math.sin(menor)
     camera.position.set(...direcao).setLength(distancia)
     camera.near = distancia / 50
     camera.far = distancia * 4

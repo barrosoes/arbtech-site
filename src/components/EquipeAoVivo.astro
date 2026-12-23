@@ -1,16 +1,16 @@
 ---
-// Abertura: simulação de um incidente num cluster 3D. O agente investiga, propõe o plano e para.
+// Abertura: simulação de um incidente atendido pelo time de agentes em 3D. O time investiga, propõe o plano e para.
 // A correção só acontece quando o visitante aprova. Sem JavaScript, fica o plano à espera.
 // Sem WebGL, o painel conta a mesma história sozinho.
 ---
-<div class="cluster" data-fase="aguardando">
-  <canvas class="cluster__cena" aria-hidden="true"></canvas>
+<div class="equipe" data-fase="aguardando">
+  <canvas class="equipe__cena" aria-hidden="true"></canvas>
   <section class="painel" aria-label="Simulação de um incidente resolvido com um agente da ArbTech">
-    <p class="painel__barra"><span class="painel__luz" aria-hidden="true"></span>Simulação: agente de operação no cluster</p>
+    <p class="painel__barra"><span class="painel__luz" aria-hidden="true"></span>Simulação: time de agentes no cluster</p>
     <div class="painel__passos">
       <div class="passo" data-passo="normal">
         <p class="passo__titulo">Cluster de produção</p>
-        <p>64 cargas em execução. O agente acompanha os eventos.</p>
+        <p>Tudo em execução. O time de agentes acompanha os eventos.</p>
       </div>
       <div class="passo passo--aviso" data-passo="alerta">
         <p class="passo__titulo">Alerta em pod/checkout</p>
@@ -27,7 +27,7 @@
       </div>
       <div class="passo passo--ok" data-passo="resolvido" tabindex="-1">
         <p class="passo__titulo">Correção aplicada</p>
-        <p>Rollout concluído e as 64 cargas saudáveis. Nada mudou antes do seu clique.</p>
+        <p>Rollout concluído e <code>pod/checkout</code> saudável. Nada mudou antes do seu clique.</p>
         <button type="button" class="botao botao--fantasma painel__botao" data-acao="repetir" hidden>Ver de novo</button>
       </div>
     </div>
@@ -36,9 +36,9 @@
 
 <script>
   import { aoAproximar } from '../scripts/cena3d/carregar'
-  import type { Fase } from '../scripts/cena3d/cluster'
+  import type { Fase } from '../scripts/cena3d/equipe'
 
-  const raiz = document.querySelector<HTMLElement>('.cluster')
+  const raiz = document.querySelector<HTMLElement>('.equipe')
   if (raiz) {
     const canvas = raiz.querySelector('canvas')!
     const parado = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -70,20 +70,20 @@
 
     if (!parado) contar()
     aoAproximar(canvas, async () => {
-      const { montarCluster } = await import('../scripts/cena3d/cluster')
-      cena = montarCluster(canvas)
+      const { montarEquipe } = await import('../scripts/cena3d/equipe')
+      cena = await montarEquipe(canvas)
       cena.irPara(fase())
     })
   }
 </script>
 
 <style>
-  .cluster { position: relative; display: grid; align-content: end; min-height: 660px; }
-  .cluster__cena {
-    position: absolute; left: 50%; top: -60px; width: min(135%, 760px); height: 590px; transform: translateX(-50%);
+  .equipe { position: relative; display: grid; align-content: end; min-height: 660px; }
+  .equipe__cena {
+    position: absolute; left: 50%; top: -56px; width: 118%; height: 510px; transform: translateX(-50%);
     opacity: 0; transition: opacity .9s ease; pointer-events: none;
   }
-  .cluster__cena:global(.pronta) { opacity: 1; }
+  .equipe__cena:global(.pronta) { opacity: 1; }
 
   .painel {
     position: relative; border-radius: 16px; padding: 16px 20px 20px;
@@ -110,9 +110,9 @@
   @media (prefers-reduced-motion: no-preference) { .passo { transition: opacity .35s ease; } }
 
   @media (max-width: 960px) {
-    .cluster { min-height: 0; padding-top: min(88vw, 440px); }
-    .cluster__cena { top: -30px; width: min(100vw, 600px); height: min(100vw, 500px); }
+    .equipe { min-height: 0; padding-top: min(70vw, 430px); }
+    .equipe__cena { top: -24px; width: min(100vw, 640px); height: min(76vw, 480px); }
   }
-  :global(.sem-3d) .cluster { min-height: 0; padding-top: 0; }
-  :global(.sem-3d) .cluster__cena { display: none; }
+  :global(.sem-3d) .equipe { min-height: 0; padding-top: 0; }
+  :global(.sem-3d) .equipe__cena { display: none; }
 </style>
