@@ -1,12 +1,13 @@
 ---
-// Tela real de um produto da ArbTech: vídeo curto gravado no sistema em produção, com a imagem
-// parada como capa. O vídeo só carrega perto da tela; quem pede menos movimento vê a capa e o play.
+// Tela de um produto da ArbTech: vídeo curto do sistema, com a imagem parada como capa. O vídeo só carrega perto da tela; quem pede menos movimento vê a capa e o play.
 // inclinado: entra em perspectiva 3D e se endireita conforme a rolagem (só CSS; sem suporte, fica reto).
 import { TELAS, type ChaveDaTela } from '../data/telas'
 
 interface Props { tela: ChaveDaTela; inclinado?: boolean }
 const { tela, inclinado = false } = Astro.props
 const t = TELAS[tela]
+const [largura, altura] = t.tamanho
+const larguraPequena = t.capaPequena.match(/-(\d+)\.webp$/)![1]
 ---
 <figure class:list={['tela-real', { 'tela-real--3d': inclinado }]}>
   <div class="tela-real__janela">
@@ -14,13 +15,13 @@ const t = TELAS[tela]
       <span></span><span></span><span></span>
       <p>{t.endereco}</p>
     </div>
-    <div class="tela-real__quadro">
+    <div class="tela-real__quadro" style={`aspect-ratio: ${largura} / ${altura}`}>
       <img
         src={t.capa}
-        srcset={`${t.capaPequena} 784w, ${t.capa} 1568w`}
+        srcset={`${t.capaPequena} ${larguraPequena}w, ${t.capa} ${largura}w`}
         sizes="(max-width: 960px) 92vw, 1100px"
-        width="1568"
-        height="704"
+        width={largura}
+        height={altura}
         alt=""
         loading="lazy"
         decoding="async"
@@ -81,7 +82,7 @@ const t = TELAS[tela]
   .tela-real__barra { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid var(--linha-escura); background: rgba(19, 37, 79, .6); }
   .tela-real__barra span { width: 10px; height: 10px; border-radius: 50%; background: rgba(167, 182, 209, .28); }
   .tela-real__barra p { margin: 0 auto; padding: 3px 14px; border-radius: 6px; background: rgba(5, 10, 31, .6); color: var(--nevoa); font-size: .78rem; }
-  .tela-real__quadro { position: relative; aspect-ratio: 1568 / 704; }
+  .tela-real__quadro { position: relative; }
   .tela-real__quadro img, .tela-real__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .tela-real__video { opacity: 0; transition: opacity .4s ease; }
   .tela-real__video.pronto { opacity: 1; }
