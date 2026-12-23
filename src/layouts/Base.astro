@@ -28,7 +28,7 @@ const organizacao = {
   description: SITE.descricao,
   ...(SITE.email ? { email: SITE.email } : {}),
   foundingDate: SITE.fundacao,
-  address: { '@type': 'PostalAddress', addressLocality: 'Vitória', addressRegion: 'ES', addressCountry: 'BR' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Vila Velha', addressRegion: 'ES', addressCountry: 'BR' },
   ...(SITE.whatsapp ? { telephone: `+${SITE.whatsapp}` } : {}),
   founder: { '@type': 'Person', name: 'Anderson Rodrigues Barroso', sameAs: SITE.linkedinFundador },
   sameAs: [SITE.linkedin, SITE.instagram, SITE.github].filter(Boolean),

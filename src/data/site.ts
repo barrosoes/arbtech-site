@@ -12,7 +12,7 @@ export const SITE = {
   linkedinFundador: 'https://www.linkedin.com/in/anderson-rodrigues-barroso/',
   instagram: '',
   github: 'https://github.com/barrosoes',
-  cidade: 'Vitória, Espírito Santo, Brasil',
+  cidade: 'Vila Velha, Espírito Santo, Brasil',
   fundacao: '2022',
 } as const
 
