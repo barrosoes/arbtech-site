@@ -13,12 +13,12 @@ export const TELAS = {
   },
   crm: {
     endereco: 'crm.arbtech.com.br · demonstração',
-    capa: '/telas/crm-painel.webp',
-    capaPequena: '/telas/crm-painel-800.webp',
-    video: '/telas/crm-painel.mp4',
+    capa: '/telas/crm-real-painel.webp',
+    capaPequena: '/telas/crm-real-painel-800.webp',
+    video: '/telas/crm-real-painel.mp4',
     tamanho: [1600, 900],
     descricao:
-      'Demonstração do CRM imobiliário, com dados ilustrativos: uma interessada escreve no WhatsApp e a IA responde e qualifica; o sistema encontra o imóvel compatível na carteira e marca a visita; o contrato chega com documentos, crédito, vistoria e minuta prontos para o gestor aprovar; e o negócio percorre o funil até a entrega das chaves, com os indicadores atualizados.',
+      'Demonstração do CRM imobiliário, com as telas do sistema e dados ilustrativos: o painel do dia; uma conversa de WhatsApp que termina com a visita marcada; a carteira de imóveis; e um negócio que avança no funil. Em seguida, a vistoria pelo celular: a foto da parede, a avaria descrita pela IA em rascunho e aceita por quem vistoria; no escritório, a comparação entre entrada e saída aponta uma fissura nova e o laudo é assinado pelas partes. No fim, contratos e financeiro.',
   },
   aiops: {
     endereco: 'central de chamados · demonstração',
