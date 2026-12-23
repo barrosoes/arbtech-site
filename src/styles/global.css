@@ -88,9 +88,9 @@ ul, ol { margin: 0; padding: 0; }
 }
 .botao--primario { background: var(--azul); color: var(--branco); }
 .botao--primario:hover { background: #0A82E0; }
-.botao--fantasma { border-color: rgba(167, 182, 209, .38); color: var(--branco); }
+.botao--fantasma { background: transparent; border-color: rgba(167, 182, 209, .38); color: var(--branco); }
 .botao--fantasma:hover { border-color: var(--branco); }
-.secao--clara .botao--fantasma { border-color: var(--linha-clara); color: var(--tinta); }
+.secao--clara .botao--fantasma { background: transparent; border-color: var(--linha-clara); color: var(--tinta); }
 .secao--clara .botao--fantasma:hover { border-color: var(--tinta); }
 
 .link-seta { font-weight: 600; text-decoration: none; color: var(--azul-claro); border-bottom: 1px solid currentColor; padding-bottom: 1px; }

@@ -1,0 +1,108 @@
+---
+// As seis frentes com um palco 3D: os mesmos cubos assumem uma forma para cada serviço.
+// No computador a forma segue a rolagem, o mouse ou o foco; no celular ela troca sozinha.
+import { SERVICOS } from '../data/servicos'
+---
+<div class="frentes">
+  <ul class="frentes__lista">
+    {SERVICOS.map((s) => (
+      <li>
+        <a href={`/servicos/${s.slug}/`}>
+          <h3>{s.nome}</h3>
+          <p>{s.chamada}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="frentes__palco" aria-hidden="true">
+    <canvas></canvas>
+    <p class="frentes__legenda">{SERVICOS[0].nome}</p>
+  </div>
+</div>
+
+<script>
+  import { aoAproximar } from '../scripts/cena3d/carregar'
+
+  const raiz = document.querySelector<HTMLElement>('.frentes')
+  if (raiz) {
+    const canvas = raiz.querySelector('canvas')!
+    const legenda = raiz.querySelector('.frentes__legenda')!
+    const itens = [...raiz.querySelectorAll<HTMLElement>('.frentes__lista li')]
+
+    aoAproximar(canvas, async () => {
+      const { montarFrentes } = await import('../scripts/cena3d/frentes')
+      const cena = montarFrentes(canvas)
+      raiz.classList.add('frentes--viva')
+      const largo = matchMedia('(min-width: 961px)')
+      const parado = matchMedia('(prefers-reduced-motion: reduce)').matches
+      let atual = -1
+      const mostrar = (i: number) => {
+        if (i === atual) return
+        atual = i
+        itens.forEach((li, k) => li.classList.toggle('ativa', k === i))
+        legenda.textContent = itens[i].querySelector('h3')!.textContent
+        cena.mostrar(i)
+      }
+      const pelaRolagem = () => {
+        if (!largo.matches) return
+        const meio = innerHeight * 0.5
+        const dist = itens.map((li) => { const r = li.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - meio) })
+        mostrar(dist.indexOf(Math.min(...dist)))
+      }
+      let marcado = false
+      addEventListener('scroll', () => {
+        if (marcado) return
+        marcado = true
+        requestAnimationFrame(() => { marcado = false; pelaRolagem() })
+      }, { passive: true })
+      itens.forEach((li, i) => {
+        li.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') mostrar(i) })
+        li.addEventListener('focusin', () => mostrar(i))
+      })
+      mostrar(0)
+      pelaRolagem()
+      let visivel = false
+      new IntersectionObserver(([e]) => { visivel = e.isIntersecting }).observe(canvas)
+      if (!parado) setInterval(() => {
+        if (visivel && !largo.matches && !document.hidden) mostrar((atual + 1) % itens.length)
+      }, 4500)
+    })
+  }
+</script>
+
+<style>
+  .frentes { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .frentes__lista { list-style: none; border-top: 1px solid var(--linha-escura); }
+  li { position: relative; border-bottom: 1px solid var(--linha-escura); }
+  li::before {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ciano);
+    transform: scaleX(0); transform-origin: 0 50%;
+  }
+  a { display: block; padding: 30px 0; text-decoration: none; }
+  h3 { font-size: var(--t-3); font-weight: 500; }
+  li p { margin-top: 8px; color: var(--nevoa); max-width: 46ch; }
+  a:hover h3 { color: var(--ciano); }
+
+  .frentes__palco { position: sticky; top: calc(50vh - 260px); height: 560px; }
+  canvas { display: block; width: 100%; height: calc(100% - 40px); opacity: 0; transition: opacity .9s ease; }
+  canvas:global(.pronta) { opacity: 1; }
+  .frentes__legenda { text-align: center; color: var(--nevoa); opacity: 0; }
+  .frentes--viva .frentes__legenda { opacity: 1; }
+
+  @media (min-width: 961px) {
+    .ativa::before { transform: none; }
+    .ativa h3 { color: var(--ciano); }
+    .frentes__legenda { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    li::before { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+    h3 { transition: color .25s ease; }
+  }
+  @media (max-width: 960px) {
+    .frentes { grid-template-columns: 1fr; }
+    .frentes__palco { position: relative; top: auto; order: -1; height: min(92vw, 460px); }
+    a { padding: 22px 0; }
+  }
+  :global(.sem-3d) .frentes { grid-template-columns: 1fr; }
+  :global(.sem-3d) .frentes__palco { display: none; }
+</style>

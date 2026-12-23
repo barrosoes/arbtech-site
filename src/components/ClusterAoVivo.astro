@@ -1,0 +1,118 @@
+---
+// Abertura: simulação de um incidente num cluster 3D. O agente investiga, propõe o plano e para.
+// A correção só acontece quando o visitante aprova. Sem JavaScript, fica o plano à espera.
+// Sem WebGL, o painel conta a mesma história sozinho.
+---
+<div class="cluster" data-fase="aguardando">
+  <canvas class="cluster__cena" aria-hidden="true"></canvas>
+  <section class="painel" aria-label="Simulação de um incidente resolvido com um agente da ArbTech">
+    <p class="painel__barra"><span class="painel__luz" aria-hidden="true"></span>Simulação: agente de operação no cluster</p>
+    <div class="painel__passos">
+      <div class="passo" data-passo="normal">
+        <p class="passo__titulo">Cluster de produção</p>
+        <p>64 cargas em execução. O agente acompanha os eventos.</p>
+      </div>
+      <div class="passo passo--aviso" data-passo="alerta">
+        <p class="passo__titulo">Alerta em pod/checkout</p>
+        <p><code>Warning BackOff</code> e <code>readiness 503</code> no namespace <code>loja</code>.</p>
+      </div>
+      <div class="passo" data-passo="investigando">
+        <p class="passo__titulo">Agente investigando</p>
+        <p>A versão <code>v2.14</code> espera a variável <code>PAYMENT_URL</code>, que não existe em <code>checkout-env</code>.</p>
+      </div>
+      <div class="passo passo--aviso" data-passo="aguardando">
+        <p class="passo__titulo">Plano pronto, aguardando sua aprovação</p>
+        <p>Adicionar <code>PAYMENT_URL</code> a partir do cofre e reiniciar <code>deploy/checkout</code>. Se falhar, voltar para <code>v2.13</code>.</p>
+        <button type="button" class="botao botao--primario painel__botao" data-acao="aprovar" hidden>Aprovar e executar</button>
+      </div>
+      <div class="passo passo--ok" data-passo="resolvido" tabindex="-1">
+        <p class="passo__titulo">Correção aplicada</p>
+        <p>Rollout concluído e as 64 cargas saudáveis. Nada mudou antes do seu clique.</p>
+        <button type="button" class="botao botao--fantasma painel__botao" data-acao="repetir" hidden>Ver de novo</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { aoAproximar } from '../scripts/cena3d/carregar'
+  import type { Fase } from '../scripts/cena3d/cluster'
+
+  const raiz = document.querySelector<HTMLElement>('.cluster')
+  if (raiz) {
+    const canvas = raiz.querySelector('canvas')!
+    const parado = matchMedia('(prefers-reduced-motion: reduce)').matches
+    let cena: { irPara(f: Fase): void } | undefined
+    let espera: number | undefined
+    const fase = () => raiz.dataset.fase as Fase
+    const irPara = (f: Fase) => { raiz.dataset.fase = f; cena?.irPara(f) }
+
+    const roteiro: [Fase, number][] = [['normal', 1800], ['alerta', 2600], ['investigando', 4600], ['aguardando', 0]]
+    const contar = (i = 0) => {
+      clearTimeout(espera)
+      const [f, tempo] = roteiro[i]
+      irPara(f)
+      if (tempo) espera = window.setTimeout(contar, tempo, i + 1)
+    }
+
+    const aprovar = raiz.querySelector<HTMLButtonElement>('[data-acao="aprovar"]')!
+    const repetir = raiz.querySelector<HTMLButtonElement>('[data-acao="repetir"]')!
+    aprovar.hidden = repetir.hidden = false
+    aprovar.addEventListener('click', () => {
+      irPara('resolvido')
+      // O botão some junto com o passo: o foco segue para o resultado, que é lido em voz alta.
+      raiz.querySelector<HTMLElement>('[data-passo="resolvido"]')!.focus({ preventScroll: true })
+    })
+    repetir.addEventListener('click', () => {
+      if (parado) irPara('aguardando')
+      else contar()
+    })
+
+    if (!parado) contar()
+    aoAproximar(canvas, async () => {
+      const { montarCluster } = await import('../scripts/cena3d/cluster')
+      cena = montarCluster(canvas)
+      cena.irPara(fase())
+    })
+  }
+</script>
+
+<style>
+  .cluster { position: relative; display: grid; align-content: end; min-height: 660px; }
+  .cluster__cena {
+    position: absolute; left: 50%; top: -60px; width: min(135%, 760px); height: 590px; transform: translateX(-50%);
+    opacity: 0; transition: opacity .9s ease; pointer-events: none;
+  }
+  .cluster__cena:global(.pronta) { opacity: 1; }
+
+  .painel {
+    position: relative; border-radius: 16px; padding: 16px 20px 20px;
+    background: rgba(8, 16, 42, .86); border: 1px solid rgba(92, 194, 255, .24);
+    box-shadow: 0 30px 70px -34px rgba(19, 150, 251, .6), inset 0 1px 0 rgba(255, 255, 255, .06);
+  }
+  .painel__barra { display: flex; align-items: center; gap: 10px; color: var(--nevoa); font-size: .82rem; }
+  .painel__luz { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); transition: background-color .3s ease; }
+  [data-fase='alerta'] .painel__luz, [data-fase='aguardando'] .painel__luz { background: var(--espera); }
+  [data-fase='investigando'] .painel__luz { background: var(--ciano); }
+
+  /* Todos os passos ocupam a mesma célula: a altura não muda quando um troca pelo outro. */
+  .painel__passos { display: grid; margin-top: 12px; }
+  .passo { grid-area: 1 / 1; visibility: hidden; opacity: 0; outline: none; color: #DCE6F6; line-height: 1.5; font-size: .98rem; }
+  .passo__titulo { font-weight: 600; font-size: var(--t-2); line-height: 1.3; color: var(--branco); margin-bottom: 6px; }
+  .passo--aviso .passo__titulo { color: var(--espera); }
+  .passo--ok .passo__titulo { color: var(--ok); }
+  .passo code { font-family: var(--mono); font-size: .86em; color: var(--ciano); }
+  .painel__botao { margin-top: 14px; min-height: 44px; font-size: .95rem; }
+  .painel__botao[hidden] { display: none; }
+  [data-fase='normal'] [data-passo='normal'], [data-fase='alerta'] [data-passo='alerta'],
+  [data-fase='investigando'] [data-passo='investigando'], [data-fase='aguardando'] [data-passo='aguardando'],
+  [data-fase='resolvido'] [data-passo='resolvido'] { visibility: visible; opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) { .passo { transition: opacity .35s ease; } }
+
+  @media (max-width: 960px) {
+    .cluster { min-height: 0; padding-top: min(88vw, 440px); }
+    .cluster__cena { top: -30px; width: min(100vw, 600px); height: min(100vw, 500px); }
+  }
+  :global(.sem-3d) .cluster { min-height: 0; padding-top: 0; }
+  :global(.sem-3d) .cluster__cena { display: none; }
+</style>

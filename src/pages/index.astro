@@ -1,11 +1,11 @@
 ---
 import { getCollection } from 'astro:content'
 import Base from '../layouts/Base.astro'
-import ConsoleDeOperacao from '../components/ConsoleDeOperacao.astro'
+import ClusterAoVivo from '../components/ClusterAoVivo.astro'
+import FrentesEmCubos from '../components/FrentesEmCubos.astro'
 import TelaReal from '../components/TelaReal.astro'
 import Etapas from '../components/Etapas.astro'
 import ChamadaFinal from '../components/ChamadaFinal.astro'
-import { SERVICOS } from '../data/servicos'
 import { PRODUTOS } from '../data/produtos'
 import { CASOS } from '../data/casos'
 
@@ -42,7 +42,7 @@ const principios = [
         </div>
         <p class="abertura__nuvens">Oracle Cloud, AWS, Google Cloud e Azure. Kubernetes, Argo CD, Terraform, Prometheus e modelos Claude, OpenAI e Gemini.</p>
       </div>
-      <ConsoleDeOperacao />
+      <ClusterAoVivo />
     </div>
   </section>
 
@@ -69,17 +69,7 @@ const principios = [
         <h2 id="t-servicos" class="titulo-secao">Seis frentes, um jeito de trabalhar</h2>
         <p class="apoio">Da migração para a nuvem ao agente que atende seus clientes, cada projeto segue o mesmo método: diagnóstico, plano, mudanças reversíveis e documentação.</p>
       </div>
-      <ul class="servicos__lista">
-        {SERVICOS.map((s) => (
-          <li>
-            <a href={`/servicos/${s.slug}/`}>
-              <h3>{s.nome}</h3>
-              <p>{s.chamada}</p>
-              <span class="servicos__ir" aria-hidden="true">Conhecer</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <FrentesEmCubos />
     </div>
   </section>
 
@@ -217,14 +207,6 @@ const principios = [
   .central__notas dt { font-weight: 600; font-size: var(--t-2); margin-bottom: 6px; }
   .central__notas dd { margin: 0; color: var(--nevoa); }
 
-  .servicos__lista { list-style: none; border-top: 1px solid var(--linha-escura); }
-  .servicos__lista li { border-bottom: 1px solid var(--linha-escura); }
-  .servicos__lista a { display: grid; grid-template-columns: minmax(220px, 1fr) 1.6fr auto; gap: 32px; align-items: baseline; padding: 28px 0; text-decoration: none; }
-  .servicos__lista h3 { font-size: var(--t-3); font-weight: 500; }
-  .servicos__lista p { color: var(--nevoa); font-size: var(--t-1); }
-  .servicos__ir { color: var(--azul-claro); font-weight: 600; font-size: .92rem; }
-  .servicos__lista a:hover h3 { color: var(--ciano); }
-  .servicos__lista a:hover .servicos__ir { color: var(--ciano); }
 
 
   .produtos { overflow: clip; }
@@ -273,8 +255,6 @@ const principios = [
   @media (max-width: 960px) {
     .abertura__grade, .oferta__grade, .principios, .central__cabeca, .central__notas, .erp__cabeca, .erp__modulos { grid-template-columns: 1fr; }
     .erp__modulos ul { grid-template-columns: 1fr 1fr; }
-    .servicos__lista a { grid-template-columns: 1fr; gap: 8px; }
-    .servicos__ir { display: none; }
     .casos__lista, .conteudo__lista { grid-template-columns: 1fr; }
   }
   @media (max-width: 600px) { .principios dl { grid-template-columns: 1fr; } }
