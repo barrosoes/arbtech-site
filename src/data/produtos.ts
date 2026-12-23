@@ -62,7 +62,7 @@ export const PRODUTOS: Produto[] = [
     nome: 'CRM Imobiliário',
     tituloSeo: 'CRM e ERP imobiliário com IA: leads, imóveis, contratos, vistorias, financeiro e marketing',
     descricaoSeo:
-      'Sistema integrado para imobiliárias e corretoras: atendimento por IA no WhatsApp, funil, carteira de imóveis com vitrine, contratos, vistorias feitas pela IA, financeiro com PIX e repasses, jurídico, consulta de crédito e marketing no Instagram.',
+      'Sistema integrado para imobiliárias e corretoras: atendimento por IA no WhatsApp, funil, carteira de imóveis com vitrine, contratos, vistorias com apoio da IA, financeiro com PIX e repasses, jurídico, consulta de crédito e marketing no Instagram.',
     chamada: 'Um ERP completo para o mercado imobiliário, com IA em cada etapa.',
     resumo:
       'Mais que um CRM: é o sistema inteiro da imobiliária, todo integrado. O lead chega pelo WhatsApp e é atendido pela IA, o imóvel cadastrado vira vitrine e anúncio, a negociação vira contrato, a vistoria sai das fotos tiradas no imóvel, e aluguéis, repasses e comissões fecham no financeiro. Um cadastro alimenta todo o resto.',
@@ -82,7 +82,7 @@ export const PRODUTOS: Produto[] = [
       { titulo: 'Captação', texto: 'O imóvel entra na carteira com fotos e vai para a vitrine e para os anúncios nas redes.' },
       { titulo: 'Atendimento', texto: 'O lead chega pelo anúncio ou pelo WhatsApp, a IA qualifica e agenda a visita com o corretor.' },
       { titulo: 'Negociação', texto: 'Consulta de crédito, proposta e contrato com os documentos no mesmo lugar.' },
-      { titulo: 'Administração', texto: 'Vistoria pela IA, cobrança mensal com PIX, repasse ao proprietário e comissão do corretor.' },
+      { titulo: 'Administração', texto: 'Vistoria com apoio da IA, cobrança mensal com PIX, repasse ao proprietário e comissão do corretor.' },
     ],
     diferenciais: [
       'Tudo integrado: o mesmo cadastro alimenta vitrine, anúncios, contrato, vistoria e financeiro.',
