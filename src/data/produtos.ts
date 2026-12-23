@@ -65,14 +65,14 @@ export const PRODUTOS: Produto[] = [
       'Sistema integrado para imobiliárias e corretoras: atendimento por IA no WhatsApp, funil, carteira de imóveis com vitrine, contratos, vistorias feitas pela IA, financeiro com PIX e repasses, jurídico, consulta de crédito e marketing no Instagram.',
     chamada: 'Um ERP completo para o mercado imobiliário, com IA em cada etapa.',
     resumo:
-      'Mais que um CRM: é o sistema inteiro da imobiliária, todo integrado. O lead chega pelo WhatsApp e é atendido pela IA, o imóvel cadastrado vira vitrine e anúncio, a negociação vira contrato, a vistoria sai do vídeo do corretor, e aluguéis, repasses e comissões fecham no financeiro. Um cadastro alimenta todo o resto.',
+      'Mais que um CRM: é o sistema inteiro da imobiliária, todo integrado. O lead chega pelo WhatsApp e é atendido pela IA, o imóvel cadastrado vira vitrine e anúncio, a negociação vira contrato, a vistoria sai das fotos tiradas no imóvel, e aluguéis, repasses e comissões fecham no financeiro. Um cadastro alimenta todo o resto.',
     paraQuem: 'Imobiliárias, corretoras e administradoras de aluguel que hoje usam planilhas e vários sistemas soltos para vender, alugar e administrar imóveis.',
     modulos: [
       { titulo: 'Leads, funil e visitas', texto: 'Pessoas, oportunidades por etapa, visitas e agenda integrada, com tarefas e lembretes para cada corretor.' },
       { titulo: 'Atendente de IA no WhatsApp', texto: 'Responde, qualifica, sugere imóveis e marca visitas, e passa a conversa ao corretor com o resumo pronto.' },
       { titulo: 'Imóveis, vitrine e mapa', texto: 'Carteira completa com fotos, situação comercial e administração, vitrine pública com página por imóvel e visão em mapa.' },
       { titulo: 'Contratos e documentos', texto: 'Venda, locação e administração com checklist, documentos guardados no Drive e parcelas de aluguel geradas automaticamente.' },
-      { titulo: 'Vistorias com IA', texto: 'O corretor envia o vídeo do imóvel e a IA monta a vistoria pelo checklist, com avarias, laudo e termo de chaves.' },
+      { titulo: 'Vistorias com IA', texto: 'As fotos são tiradas pelo celular, a IA descreve cada avaria e quem vistoria confere. No fim, saem o laudo e o termo de chaves.' },
       { titulo: 'Financeiro integrado', texto: 'Recebimentos com PIX e baixa automática, repasses aos proprietários, comissões de corretagem e recibos pelo WhatsApp.' },
       { titulo: 'Jurídico', texto: 'Minutas, pareceres e prazos preparados por um agente jurídico, como orientação preventiva para revisão do advogado.' },
       { titulo: 'Consulta de crédito', texto: 'Consulta SPC do interessado dentro do fluxo da locação, antes de seguir para o contrato.' },
