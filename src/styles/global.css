@@ -5,8 +5,6 @@
   --marinho: #0B1B3F;
   --marinho-2: #13254F;
   --azul: #1396FB;
-  /* Azul para fundo de botão: o branco por cima fica em 5,2:1 */
-  --azul-acao: #0A6FC2;
   --azul-claro: #5CC2FF;
   --ciano: #17E6FB;
   --roxo: #7E49FC;
@@ -19,9 +17,7 @@
   --tinta: #0B1B3F;
   --tinta-2: #3A4B6E;
   --ok: #3DDC97;
-  /* Âmbar só para o que espera uma decisão de pessoa; falha usa --alerta */
   --espera: #FFC857;
-  --alerta: #FF8A73;
 
   --gradiente: linear-gradient(120deg, var(--ciano) 0%, var(--azul) 45%, var(--roxo) 100%);
 
@@ -85,13 +81,13 @@ ul, ol { margin: 0; padding: 0; }
 /* Botões */
 .botao {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 48px; padding: 12px 24px; border-radius: 999px;
+  min-height: 48px; padding: 12px 22px; border-radius: 999px;
   font: 600 var(--t-1) / 1 var(--fonte); text-decoration: none; cursor: pointer;
   border: 1px solid transparent;
   transition: background-color .15s ease, border-color .15s ease, color .15s ease;
 }
-.botao--primario { background: var(--azul-acao); color: var(--branco); }
-.botao--primario:hover { background: #085FA8; }
+.botao--primario { background: var(--azul); color: var(--branco); }
+.botao--primario:hover { background: #0A82E0; }
 .botao--fantasma { background: transparent; border-color: rgba(167, 182, 209, .38); color: var(--branco); }
 .botao--fantasma:hover { border-color: var(--branco); }
 .secao--clara .botao--fantasma { background: transparent; border-color: var(--linha-clara); color: var(--tinta); }
