@@ -23,7 +23,7 @@
         <p class="passo__titulo">Cluster de produção</p>
         <p>Tudo em execução. O time de agentes acompanha os eventos.</p>
       </div>
-      <div class="passo passo--aviso" data-passo="alerta">
+      <div class="passo passo--alerta" data-passo="alerta">
         <p class="passo__titulo">Alerta em pod/checkout</p>
         <p><code>Warning BackOff</code> e <code>readiness 503</code> no namespace <code>loja</code>.</p>
       </div>
@@ -119,10 +119,9 @@
 
   .painel {
     position: relative; border-radius: 16px; padding: 16px 20px 20px;
-    background: rgba(8, 16, 42, .86); border: 1px solid rgba(92, 194, 255, .24);
-    box-shadow: 0 30px 70px -34px rgba(19, 150, 251, .6), inset 0 1px 0 rgba(255, 255, 255, .06);
+    background: var(--noite-2); border: 1px solid var(--linha-escura);
   }
-  .painel__barra { display: flex; align-items: center; gap: 10px; color: var(--nevoa); font-size: .82rem; }
+  .painel__barra { display: flex; align-items: center; gap: 8px; color: var(--nevoa); font-size: .82rem; }
   .painel__som {
     margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-block: -8px; margin-right: -8px; padding: 0 12px;
     background: none; border: 0; border-radius: 999px; color: var(--nevoa); font: 600 .82rem/1 var(--fonte); cursor: pointer; white-space: nowrap;
@@ -131,18 +130,20 @@
   .painel__som:hover { color: var(--branco); }
   .painel__som[data-ligado='true'] { color: var(--ciano); }
   .painel__som[data-ligado='true'] .som__mudo, .painel__som[data-ligado='false'] .som__ondas { display: none; }
-  .painel__luz { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); transition: background-color .3s ease; }
-  [data-fase='alerta'] .painel__luz, [data-fase='aguardando'] .painel__luz { background: var(--espera); }
+  .painel__luz { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); transition: background-color .3s ease; }
+  [data-fase='alerta'] .painel__luz { background: var(--alerta); }
+  [data-fase='aguardando'] .painel__luz { background: var(--espera); }
   [data-fase='investigando'] .painel__luz { background: var(--ciano); }
 
   /* Todos os passos ocupam a mesma célula: a altura não muda quando um troca pelo outro. */
   .painel__passos { display: grid; margin-top: 12px; }
   .passo { grid-area: 1 / 1; visibility: hidden; opacity: 0; outline: none; color: #DCE6F6; line-height: 1.5; font-size: .98rem; }
-  .passo__titulo { font-weight: 600; font-size: var(--t-2); line-height: 1.3; color: var(--branco); margin-bottom: 6px; }
+  .passo__titulo { font-weight: 600; font-size: var(--t-2); line-height: 1.3; color: var(--branco); margin-bottom: 8px; }
+  .passo--alerta .passo__titulo { color: var(--alerta); }
   .passo--aviso .passo__titulo { color: var(--espera); }
   .passo--ok .passo__titulo { color: var(--ok); }
   .passo code { font-family: var(--mono); font-size: .86em; color: var(--ciano); }
-  .painel__botao { margin-top: 14px; min-height: 44px; font-size: .95rem; }
+  .painel__botao { margin-top: 16px; min-height: 44px; font-size: .95rem; }
   .painel__botao[hidden] { display: none; }
   [data-fase='normal'] [data-passo='normal'], [data-fase='alerta'] [data-passo='alerta'],
   [data-fase='investigando'] [data-passo='investigando'], [data-fase='aguardando'] [data-passo='aguardando'],

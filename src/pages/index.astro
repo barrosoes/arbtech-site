@@ -34,7 +34,7 @@ const principios = [
   <section class="abertura">
     <div class="envoltorio abertura__grade">
       <div class="abertura__texto">
-        <h1>Cloud, DevOps e IA que operam com você no controle.</h1>
+        <h1>Cloud, DevOps e IA que operam com você no controle</h1>
         <p class="abertura__apoio">A ArbTech desenha, migra e opera sua infraestrutura em nuvem e coloca agentes de IA para trabalhar nela. Eles investigam, preparam e resolvem a rotina. O que muda a produção espera a sua aprovação.</p>
         <div class="abertura__acoes">
           <a href="/diagnostico/" class="botao botao--primario">Pedir um diagnóstico</a>
@@ -182,22 +182,13 @@ const principios = [
   .abertura {
     position: relative; overflow: hidden;
     padding-block: clamp(56px, 8vw, 104px) clamp(72px, 10vw, 128px);
-    background:
-      radial-gradient(1100px 520px at 105% 10%, rgba(126, 73, 252, .28), transparent 65%),
-      radial-gradient(900px 480px at -10% 100%, rgba(19, 150, 251, .22), transparent 65%),
-      var(--noite);
+    background: var(--noite);
   }
-  .abertura::after {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background-image: linear-gradient(rgba(167, 182, 209, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(167, 182, 209, .05) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 70%);
-  }
-  .abertura__grade { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(36px, 5vw, 72px); align-items: center; }
+  .abertura__grade { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(36px, 5vw, 72px); align-items: center; }
   h1 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.04; max-width: 15ch; }
-  .abertura__apoio { margin-top: 26px; font-size: var(--t-2); line-height: 1.5; color: #C7D3E8; max-width: 50ch; }
-  .abertura__acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-  .abertura__nuvens { margin-top: 38px; padding-top: 20px; border-top: 1px solid var(--linha-escura); color: var(--nevoa-2); font-size: .9rem; max-width: 56ch; }
+  .abertura__apoio { margin-top: 24px; font-size: var(--t-2); line-height: 1.5; color: #C7D3E8; max-width: 50ch; }
+  .abertura__acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .abertura__nuvens { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--linha-escura); color: var(--nevoa-2); font-size: .9rem; max-width: 56ch; }
 
 
   .central { padding-block: clamp(24px, 4vw, 48px) clamp(72px, 10vw, 128px); background: linear-gradient(180deg, var(--noite), var(--noite-2)); overflow: clip; }

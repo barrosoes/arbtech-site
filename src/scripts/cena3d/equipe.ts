@@ -11,14 +11,15 @@ import { aproximar, criarPalco } from './palco'
 export type Fase = 'normal' | 'alerta' | 'investigando' | 'aguardando' | 'resolvido'
 type Estado = 'ok' | 'ativo' | 'atencao' | 'feito'
 
-const CIANO = '#17E6FB', AZUL = '#1396FB', AMBAR = '#FFB020', VERDE = '#3DDC97'
+const CIANO = '#17E6FB', AZUL = '#1396FB', AMBAR = '#FFC857', VERDE = '#3DDC97', CORAL = '#FF8A73'
 const COR: Record<Estado, string> = { ok: '#3E7FB8', ativo: CIANO, atencao: AMBAR, feito: VERDE }
-const SELO: Record<Estado, string> = { ok: 'OK', ativo: 'ATIVO', atencao: 'ATENÇÃO', feito: 'OK' }
+// Só quem está agindo troca o papel por uma palavra; nos outros basta o ponto de cor.
+const SITUACAO: Partial<Record<Estado, string>> = { ativo: 'Investigando', atencao: 'Aguarda você' }
 
 const HELENA = 1, MARCOS = 2, LINO = 4
 const AGENTES = [
-  { nome: 'Eduardo', papel: 'Arquitetura', lugar: new Vector3(-2.75, 0.75, -2.3) },
-  { nome: 'Helena', papel: 'Cloud e infra', lugar: new Vector3(2.75, 0.75, -2.3) },
+  { nome: 'Eduardo', papel: 'Arquitetura', lugar: new Vector3(-3.1, 0.75, -2.3) },
+  { nome: 'Helena', papel: 'Cloud e infra', lugar: new Vector3(3.1, 0.75, -2.3) },
   { nome: 'Marcos', papel: 'DevOps e GitOps', lugar: new Vector3(-2.95, 0.65, 1.1) },
   { nome: 'Beatriz', papel: 'Backend e APIs', lugar: new Vector3(2.95, 0.65, 1.1) },
   { nome: 'Lino', papel: 'Segurança', lugar: new Vector3(0, 0.6, 3.1) },
@@ -54,14 +55,6 @@ function criarPlaca(l: number, a: number) {
     textura.needsUpdate = true
   }
   return { grupo, corpo, pintar }
-}
-
-function selo(c: CanvasRenderingContext2D, texto: string, cor: string, direita: number, y: number) {
-  c.font = `700 34px ${FONTE}`
-  const l = c.measureText(texto).width + 36
-  c.beginPath(); c.roundRect(direita - l, y - 28, l, 56, 16)
-  c.globalAlpha = 0.2; c.fillStyle = cor; c.fill(); c.globalAlpha = 1
-  c.fillStyle = cor; c.textAlign = 'center'; c.fillText(texto, direita - l / 2, y + 2); c.textAlign = 'left'
 }
 
 /** Facho do radar: gradiente que gira sobre o piso. */
@@ -104,9 +97,9 @@ export async function montarEquipe(canvas: HTMLCanvasElement) {
   const onda = deitar(new Mesh(new RingGeometry(0.86, 1, 96), matOnda), 0.03)
 
   // Centro: base metálica, esfera do Tech Lead e o aro que mostra a situação.
-  const base = new Mesh(new CylinderGeometry(1.2, 1.36, 0.24, 72), new MeshPhysicalMaterial({ color: '#13254F', roughness: 0.28, metalness: 0.7, clearcoat: 1 }))
+  const base = new Mesh(new CylinderGeometry(1.2, 1.36, 0.24, 72), new MeshPhysicalMaterial({ color: '#13254F', roughness: 0.7, metalness: 0.4 }))
   base.position.y = 0.06
-  const matEsfera = new MeshPhysicalMaterial({ color: '#1456D8', roughness: 0.5, metalness: 0.2, clearcoat: 0.45, clearcoatRoughness: 0.3, emissive: '#0A3CB0', emissiveIntensity: 0.45 })
+  const matEsfera = new MeshPhysicalMaterial({ color: '#1456D8', roughness: 1, metalness: 0, specularIntensity: 0.2, emissive: '#0A3CB0', emissiveIntensity: 0.3 })
   const esfera = new Mesh(new SphereGeometry(0.98, 64, 40), matEsfera)
   const centro = new Vector3(0, 1.12, 0)
   esfera.position.copy(centro)
@@ -154,8 +147,8 @@ export async function montarEquipe(canvas: HTMLCanvasElement) {
     const cor = COR[estado]
     a.placa.pintar(cor, (c, w, h) => {
       c.fillStyle = '#fff'; c.font = `700 80px ${FONTE}`; c.fillText(a.nome, 38, h * 0.36)
-      c.fillStyle = '#BFD0EA'; c.font = `600 48px ${FONTE}`; c.fillText(a.papel, 38, h * 0.72)
-      selo(c, SELO[estado], estado === 'ok' ? VERDE : cor, w - 30, h * 0.34)
+      c.font = `600 48px ${FONTE}`; c.fillStyle = SITUACAO[estado] ? cor : '#BFD0EA'; c.fillText(SITUACAO[estado] ?? a.papel, 38, h * 0.72)
+      c.fillStyle = cor; c.beginPath(); c.arc(w - 56, h * 0.34, 15, 0, Math.PI * 2); c.fill()
     })
   }
 
@@ -166,19 +159,19 @@ export async function montarEquipe(canvas: HTMLCanvasElement) {
   grupo.add(pulsos)
 
   // O chamado.
-  const chamado = criarPlaca(2.3, 0.66)
+  const chamado = criarPlaca(2.1, 0.6)
   chamado.grupo.scale.setScalar(0.001)
   grupo.add(chamado.grupo)
-  const pintarChamado = (feito: boolean) => chamado.pintar(feito ? VERDE : AMBAR, (c, w, h) => {
-    c.fillStyle = feito ? VERDE : AMBAR
+  const pintarChamado = (cor: string) => chamado.pintar(cor, (c, w, h) => {
+    c.fillStyle = cor
     c.beginPath(); c.arc(56, h / 2, 15, 0, Math.PI * 2); c.fill()
     c.fillStyle = '#fff'; c.font = `700 62px ${FONTE}`; c.textAlign = 'center'
-    c.fillText(feito ? 'Resolvido' : 'pod/checkout', w / 2 + 26, h / 2 + 2); c.textAlign = 'left'
+    c.fillText(cor === VERDE ? 'Resolvido' : 'pod/checkout', w / 2 + 26, h / 2 + 2); c.textAlign = 'left'
   })
-  pintarChamado(false)
+  pintarChamado(CORAL)
 
   let fase: Fase = 'normal'
-  let desde = 0, agora = 0, giro = 0, vezChamado = 0, tensao = 0
+  let desde = 0, agora = 0, giro = 0, vezChamado = 0, tensao = 0, varredura = 0
   const cor = new Color(), alvoCor = new Color(), p = new Vector3(), inverso = new Quaternion(), olhar = new Quaternion()
   const casaChamado = new Vector3(0, 2.92, 0), foraChamado = new Vector3(0, 3.25, -0.4)
   chamado.grupo.position.copy(foraChamado)
@@ -195,14 +188,14 @@ export async function montarEquipe(canvas: HTMLCanvasElement) {
     agora = t
     const passou = t - desde
     const pulso = 0.5 + 0.5 * Math.sin(t * 4)
-    grupo.rotation.y = Math.sin(t * 0.35) * 0.07 + px * 0.12
+    grupo.rotation.y = px * 0.08
     grupo.rotation.x = py * 0.05
     grupo.position.y = -0.55
     // Placas sempre de frente para quem vê, com um leve resto de inclinação.
     inverso.copy(grupo.quaternion).invert()
     olhar.copy(inverso).multiply(palco.camera.quaternion)
 
-    const situacao = fase === 'alerta' || fase === 'aguardando' ? AMBAR : fase === 'resolvido' ? VERDE : CIANO
+    const situacao = fase === 'alerta' ? CORAL : fase === 'aguardando' ? AMBAR : fase === 'resolvido' ? VERDE : CIANO
     alvoCor.set(situacao)
     matAro.color.lerp(alvoCor, 1 - Math.exp(-5 * dt))
     matBorda.color.copy(matAro.color)
@@ -212,8 +205,10 @@ export async function montarEquipe(canvas: HTMLCanvasElement) {
     aro.quaternion.copy(olhar)
     aro.scale.setScalar(1 + tensao * pulso * 0.07)
 
-    // Enquanto espera a aprovação, o radar quase para: ninguém avança sozinho.
-    giro += dt * (fase === 'aguardando' ? 0.25 : fase === 'investigando' ? 1.9 : 0.9)
+    // O radar só existe enquanto há investigação.
+    varredura = aproximar(varredura, fase === 'investigando' ? 1 : 0, 3, dt)
+    giro += dt * 1.9 * varredura
+    matRadar.opacity = 0.5 * varredura
     radar.rotation.z = -giro
     matRadar.color.copy(matAro.color)
 
@@ -221,8 +216,6 @@ export async function montarEquipe(canvas: HTMLCanvasElement) {
     onda.scale.setScalar(0.9 + k * 4)
     matOnda.opacity = Math.max(0, 1 - k) * 0.8
 
-    esfera.position.y = centro.y + Math.sin(t * 1.1) * 0.04
-    aro.position.y = esfera.position.y
     nome.quaternion.copy(olhar)
     nome.position.copy(esfera.position).add(p.set(0, 0, 1.02).applyQuaternion(olhar))
 
@@ -236,7 +229,7 @@ export async function montarEquipe(canvas: HTMLCanvasElement) {
       a.matPe.color.copy(a.cor)
       const g = a.placa.grupo
       g.position.copy(a.lugar)
-      g.position.y += 0.12 + Math.sin(t * 0.9 + i * 1.7) * 0.05 + a.realce * 0.14
+      g.position.y += 0.12 + a.realce * 0.14
       g.quaternion.copy(olhar)
       g.scale.setScalar(1 + a.realce * 0.09)
 
@@ -245,8 +238,8 @@ export async function montarEquipe(canvas: HTMLCanvasElement) {
         // Pedido que espera aprovação fica parado no meio do caminho, piscando.
         const preso = estado === 'atencao'
         const f = preso ? 0.35 + j * 0.15 : (t * (0.16 + a.realce * 0.4) + j / POR_LINHA + i * 0.21) % 1
-        const visivel = preso || a.realce > 0.2 || j === 0
-        // Ida nos ativos; nos demais, um sinal ocasional que volta ao centro.
+        const visivel = preso || a.realce > 0.2
+        // Ida nos ativos; ao terminar, o sinal volta ao centro.
         boneco.position.lerpVectors(a.de, a.ate, ativo ? f : 1 - f)
         boneco.rotation.set(0, 0, 0)
         boneco.scale.setScalar(visivel ? (preso ? 0.8 + pulso * 0.5 : Math.min(1, Math.sin(f * Math.PI) * 3) * (0.65 + a.realce * 0.5)) : 0)
@@ -261,7 +254,6 @@ export async function montarEquipe(canvas: HTMLCanvasElement) {
     const presente = fase !== 'normal' && !(fase === 'resolvido' && passou > 3)
     vezChamado = aproximar(vezChamado, presente ? 1 : 0, 3, dt)
     chamado.grupo.position.lerpVectors(foraChamado, casaChamado, vezChamado)
-    chamado.grupo.position.y += Math.sin(t * 1.3) * 0.04
     chamado.grupo.quaternion.copy(olhar)
     chamado.grupo.scale.setScalar(Math.max(0.001, vezChamado * (1 + tensao * pulso * 0.035)))
     chamado.grupo.visible = vezChamado > 0.02
@@ -271,8 +263,9 @@ export async function montarEquipe(canvas: HTMLCanvasElement) {
     irPara(nova: Fase) {
       if (nova !== fase) {
         // Ao recomeçar, um chamado já resolvido volta a ser um alerta.
-        if (nova === 'resolvido') pintarChamado(true)
-        else if (nova === 'alerta' || nova === 'aguardando') pintarChamado(false)
+        if (nova === 'resolvido') pintarChamado(VERDE)
+        else if (nova === 'aguardando') pintarChamado(AMBAR)
+        else if (nova === 'alerta') pintarChamado(CORAL)
       }
       fase = nova
       desde = agora
