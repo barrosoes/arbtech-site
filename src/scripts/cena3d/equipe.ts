@@ -17,8 +17,8 @@ const SELO: Record<Estado, string> = { ok: 'OK', ativo: 'ATIVO', atencao: 'ATENÃ
 
 const HELENA = 1, MARCOS = 2, LINO = 4
 const AGENTES = [
-  { nome: 'Eduardo', papel: 'Arquitetura', lugar: new Vector3(-2.75, 0.75, -2.3) },
-  { nome: 'Helena', papel: 'Cloud e infra', lugar: new Vector3(2.75, 0.75, -2.3) },
+  { nome: 'Eduardo', papel: 'Arquitetura', lugar: new Vector3(-3.1, 0.75, -2.3) },
+  { nome: 'Helena', papel: 'Cloud e infra', lugar: new Vector3(3.1, 0.75, -2.3) },
   { nome: 'Marcos', papel: 'DevOps e GitOps', lugar: new Vector3(-2.95, 0.65, 1.1) },
   { nome: 'Beatriz', papel: 'Backend e APIs', lugar: new Vector3(2.95, 0.65, 1.1) },
   { nome: 'Lino', papel: 'SeguranÃ§a', lugar: new Vector3(0, 0.6, 3.1) },
@@ -166,7 +166,7 @@ export async function montarEquipe(canvas: HTMLCanvasElement) {
   grupo.add(pulsos)
 
   // O chamado.
-  const chamado = criarPlaca(2.3, 0.66)
+  const chamado = criarPlaca(2.1, 0.6)
   chamado.grupo.scale.setScalar(0.001)
   grupo.add(chamado.grupo)
   const pintarChamado = (feito: boolean) => chamado.pintar(feito ? VERDE : AMBAR, (c, w, h) => {
