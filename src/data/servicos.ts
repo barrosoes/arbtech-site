@@ -234,7 +234,7 @@ export const SERVICOS: Servico[] = [
     faq: [
       { pergunta: 'O agente vai inventar resposta para o cliente?', resposta: 'Ele responde a partir da memória da empresa e diz que não sabe quando não sabe. Respostas fora da rotina vão para aprovação antes de sair.' },
       { pergunta: 'Qual modelo de IA vocês usam?', resposta: 'O que fizer mais sentido para cada tarefa: Claude, OpenAI ou Gemini, e é possível trocar sem refazer o agente.' },
-      { pergunta: 'Os dados dos meus clientes ficam onde?', resposta: 'No seu ambiente. A Central de Agentes roda na sua nuvem ou na nossa, em banco próprio, sem depender de plataforma de terceiros para guardar conversas.' },
+      { pergunta: 'Os dados dos meus clientes ficam onde?', resposta: 'Num ambiente dedicado à sua empresa, operado pela ArbTech, com banco separado do de outros clientes. Os textos necessários para cada resposta são processados pelo modelo de IA escolhido.' },
       { pergunta: 'Funciona com o número de WhatsApp que já usamos?', resposta: 'Sim, pela API oficial do WhatsApp ou por conexão do aparelho, dependendo do volume e do tipo de mensagem.' },
     ],
     casos: ['central-de-agentes-no-oke', 'corretora-vps-para-kubernetes'],

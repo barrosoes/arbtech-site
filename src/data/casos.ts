@@ -73,11 +73,11 @@ export const CASOS: Caso[] = [
   },
   {
     slug: 'central-de-agentes-no-oke',
-    titulo: 'Central de Agentes própria, sem depender de plataforma de terceiros',
-    cliente: 'Projeto próprio da ArbTech',
+    titulo: 'Central de Agentes na nossa infraestrutura, com os dados sob nosso controle',
+    cliente: 'Uso interno da ArbTech',
     frente: 'Kubernetes, CI/CD e agentes de IA',
     contexto:
-      'A plataforma de agentes de IA dependia de um backend como serviço para banco, autenticação, arquivos e tempo real. Queríamos os dados e o custo sob nosso controle, no mesmo cluster das outras aplicações.',
+      'A plataforma de agentes de IA que adotamos dependia de um backend como serviço para banco, autenticação, arquivos e tempo real. Queríamos os dados e o custo sob nosso controle, no mesmo cluster das outras aplicações.',
     feito: [
       'Troca do backend por PostgreSQL puro e armazenamento de objetos da Oracle Cloud.',
       'Autenticação própria com sessão assinada, tempo real com LISTEN/NOTIFY e cofre de segredos criptografado.',
@@ -85,7 +85,7 @@ export const CASOS: Caso[] = [
     ],
     resultado: [
       'Conversas, memória e arquivos dos agentes ficam no nosso banco e no nosso bucket.',
-      'A Central roda em produção e é a mesma que oferecemos aos clientes.',
+      'A Central roda em produção e é a base do serviço que oferecemos aos clientes, em ambiente dedicado.',
     ],
     stack: ['OKE', 'PostgreSQL + pgvector', 'OCI Object Storage', 'Argo CD', 'GitHub Actions', 'Next.js'],
   },

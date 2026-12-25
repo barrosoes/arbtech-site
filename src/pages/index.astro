@@ -26,7 +26,7 @@ const metodo = [
 const principios = [
   { titulo: 'Ler antes de escrever', texto: 'Todo trabalho começa com acesso somente leitura. Agentes de IA também.' },
   { titulo: 'Toda mudança tem volta', texto: 'Nada vai para produção sem um caminho testado para desfazer.' },
-  { titulo: 'Seu ambiente, suas chaves', texto: 'Contas, código e segredos ficam no seu nome. Saímos sem deixar dependência.' },
+  { titulo: 'Seu ambiente, suas chaves', texto: 'Nos projetos de infraestrutura, contas, código e segredos ficam no seu nome. Saímos sem deixar dependência.' },
   { titulo: 'Documentação que acompanha', texto: 'Decisões, runbooks e diagramas vivem no repositório, junto da infraestrutura.' },
 ]
 ---
@@ -77,7 +77,7 @@ const principios = [
     <div class="envoltorio">
       <div class="cabeca-secao">
         <h2 id="t-produtos" class="titulo-secao">Mais produtos que já rodam em produção</h2>
-        <p class="apoio">Além da Central, construímos e operamos produtos para clientes, nos mesmos clusters e com o mesmo método.</p>
+        <p class="apoio">Além de operar a Central, construímos e operamos produtos para clientes, nos mesmos clusters e com o mesmo método.</p>
       </div>
       {destaques.map(({ p, tela, modulos }) => (
         <article class="erp" aria-labelledby={`t-${tela}`}>

@@ -39,4 +39,4 @@ Para corrigir, ele gera um plano: o que vai mudar, em que ordem e como voltar se
 
 ## Resumo
 
-Agente bom não é o que faz tudo sozinho. É o que sabe a diferença entre rotina e decisão. É assim que construímos a [Central de Agentes](/produtos/central-de-agentes/) e o [agente de AIOps](/produtos/aiops-e-atendimento/), e é o que levamos para os projetos de [agentes de IA](/servicos/agentes-de-ia/) dos clientes.
+Agente bom não é o que faz tudo sozinho. É o que sabe a diferença entre rotina e decisão. É assim que operamos a [Central de Agentes](/produtos/central-de-agentes/) e construímos o [agente de AIOps](/produtos/aiops-e-atendimento/), e é o que levamos para os projetos de [agentes de IA](/servicos/agentes-de-ia/) dos clientes.

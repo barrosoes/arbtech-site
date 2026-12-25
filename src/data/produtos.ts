@@ -22,7 +22,7 @@ export const PRODUTOS: Produto[] = [
     nome: 'Central de Agentes',
     tituloSeo: 'Central de Agentes: equipe de agentes de IA para a sua empresa',
     descricaoSeo:
-      'Contrate agentes de IA por função, com memória da empresa, canais de WhatsApp e Instagram, aprovações, rotinas e controle de custo. Roda na sua nuvem.',
+      'Contrate agentes de IA por função, com memória da empresa, canais de WhatsApp e Instagram, aprovações, rotinas e controle de custo. Em ambiente dedicado, operado pela ArbTech.',
     chamada: 'Uma equipe de IA com cargos, memória e um chefe: você.',
     resumo:
       'A Central de Agentes reúne agentes de IA por função, como atendimento, vendas, conteúdo, cobrança e projetos, que trabalham nos seus canais, consultam a memória da empresa e pedem sua aprovação antes de qualquer ação fora da rotina.',
@@ -42,7 +42,7 @@ export const PRODUTOS: Produto[] = [
       { titulo: 'Você decide em um toque', texto: 'Aprova, edita ou recusa. O agente aprende com o ajuste.' },
     ],
     diferenciais: [
-      'Roda na sua nuvem, com banco próprio: as conversas e a memória ficam com você.',
+      'Ambiente dedicado, operado pela ArbTech, com banco separado por empresa: os seus dados não se misturam com os de outros clientes.',
       'Aprovação humana por padrão, com autonomia que cresce conforme a confiança.',
       'Vários modelos de IA, trocáveis por agente.',
       'Em produção na própria ArbTech, em Kubernetes na Oracle Cloud.',
